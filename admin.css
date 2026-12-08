@@ -1,0 +1,17 @@
+/* admin.html only: wider, with tables that scroll inside their card on a phone. */
+main.admin { max-width: 1080px; }
+.health { font-weight: 600; font-variant-numeric: tabular-nums; }
+.health .bad { color: var(--bad); }
+.ship-form { width: 100%; display: grid; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.imeis { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.imeis input.bad { border-color: var(--bad); }
+.imeis input.ok { border-color: var(--good); }
+.results { display: grid; gap: 4px; }
+.results .bad { color: var(--bad); }
+.overview { display: grid; gap: 14px; }
+.overview h3 { font-size: 15px; margin: 0 0 4px; }
+.log { overflow-x: auto; max-width: 100%; }
+.log table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log th, .log td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--border); }
+.log th { color: var(--muted); font-weight: 700; border-top: 0; }
+pre.detail { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; color: var(--dim); }

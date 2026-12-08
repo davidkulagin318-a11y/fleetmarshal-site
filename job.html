@@ -34,7 +34,7 @@
 
   <script src="config.js"></script>
   <script type="module">
-    import { $, load, translator, languageSwitch, dayText } from './public.js';
+    import { $, load, translator, languageSwitch, dayText, language } from './public.js';
 
     const t = translator({
       en: {
@@ -73,7 +73,10 @@
       $('company').textContent = data.company ?? '';
       $('name').textContent = data.customer_name ?? '';
       $('address').textContent = data.address ?? '';
-      $('when').textContent = [day, data.truck].filter(Boolean).join(' · ');
+      // The start time too, when the job has one (A04-11): "08:00" → "8:00 AM".
+      const start = /^(\d{2}):(\d{2})$/.exec(data.start_time ?? '');
+      const time = start ? new Date(2000, 0, 1, Number(start[1]), Number(start[2])).toLocaleTimeString(language() === 'es' ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+      $('when').textContent = [day, time, data.truck].filter(Boolean).join(' · ');
       $('notes-label').textContent = t('notes');
       $('notes').textContent = data.notes ?? '';
       $('notes-card').classList.toggle('hidden', !data.notes);

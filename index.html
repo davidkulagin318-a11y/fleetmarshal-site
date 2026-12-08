@@ -3,23 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{app}: fleet tracking built around the job</title>
-  <meta name="description" content="GPS fleet tracking and crew dispatch for trades businesses with 2 to 10 trucks. One price per truck, month to month, no contract.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://sfxygdsbphfcyyoxjqks.supabase.co wss://sfxygdsbphfcyyoxjqks.supabase.co; img-src 'self' data: blob: https://api.mapbox.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Fleet Marshal: fleet tracking that doesn't suck</title>
+  <meta name="description" content="GPS tracking and job dispatch for trades businesses with a few trucks. $19.99 a truck a month, no contract. Your crew gets the job on their phone; hours and proof come from the truck.">
   <meta name="theme-color" content="#26593b">
-  <meta property="og:title" content="Fleet Marshal: fleet tracking built around the job">
-  <meta property="og:description" content="GPS tracking and dispatch for crews running 2 to 10 trucks. No contract.">
+  <link rel="canonical" href="https://fleetmarshalapp.com/">
+  <meta property="og:title" content="Fleet Marshal: fleet tracking that doesn't suck">
+  <meta property="og:description" content="They track the truck. We track the job. $19.99 a truck a month, no contract.">
   <meta property="og:image" content="https://fleetmarshalapp.com/og.png">
   <meta property="og:url" content="https://fleetmarshalapp.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fleet Marshal: fleet tracking that doesn't suck">
+  <meta name="twitter:description" content="They track the truck. We track the job. $19.99 a truck a month, no contract.">
+  <meta name="twitter:image" content="https://fleetmarshalapp.com/og.png">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
+  <script src="site.js"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html" data-app-name></a>
+    <a class="brand" href="index.html">Fleet Marshal</a>
     <nav>
       <a class="wide-only" href="#pricing">Pricing</a>
       <a href="app/">Sign in</a>
@@ -31,17 +37,13 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <h1><span>Fleet tracking</span> <em>that doesn't suck.</em></h1>
+          <h1><span>Fleet tracking</span> <span>that doesn't suck.</span></h1>
           <p class="sub">They track the truck. We track the job.</p>
+          <p class="price-line"><span data-price-sub>$19.99</span> a truck a month. No contract.</p>
           <div class="cta">
-            <a class="button amber" href="signup.html">Get started</a>
-            <a class="button ghost" href="#pricing">See pricing</a>
+            <a class="button light" href="signup.html">Get started</a>
+            <a class="button ghost" href="#how">See how it works</a>
           </div>
-          <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No contract</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No wiring</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cancel anytime</li>
-          </ul>
         </div>
 
         <div class="scene">
@@ -51,24 +53,22 @@
             <svg viewBox="0 0 640 500" role="img" aria-label="A map with three trucks. Truck 1 has just arrived at a job.">
               <circle cx="520" cy="236" r="44" fill="#26593b" fill-opacity="0.16" stroke="#26593b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 6"/>
               <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="14" style="filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.25))">
-              <g>
-                <circle class="pulse" cx="520" cy="236" r="8" fill="#24ae56"/>
-                <circle cx="520" cy="236" r="8" fill="#24ae56" stroke="#fff" stroke-width="3"/>
-                <rect x="464" y="190" width="112" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
-                <text x="476" y="210" fill="#151715">Truck 1 <tspan fill="#707270" font-weight="500" font-size="12">on site</tspan></text>
-              </g>
-              <g>
-                
-                <circle cx="250" cy="318" r="8" fill="#707270" stroke="#fff" stroke-width="3"/>
-                <rect x="188" y="272" width="124" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
-                <text x="200" y="292" fill="#151715">Blue F-150 <tspan fill="#707270" font-weight="500" font-size="12">3m</tspan></text>
-              </g>
-              <g>
-                
-                <circle cx="118" cy="200" r="8" fill="#24ae56" stroke="#fff" stroke-width="3"/>
-                <rect x="56" y="154" width="124" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
-                <text x="68" y="174" fill="#151715">Box van <tspan fill="#707270" font-weight="500" font-size="12">62 mph</tspan></text>
-              </g>
+                <g>
+                  <circle class="pulse" cx="520" cy="236" r="8" fill="#24ae56"/>
+                  <circle cx="520" cy="236" r="8" fill="#24ae56" stroke="#fff" stroke-width="3"/>
+                  <rect x="464" y="190" width="112" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
+                  <text x="476" y="210" fill="#151715">Truck 1 <tspan fill="#707270" font-weight="500" font-size="12">on site</tspan></text>
+                </g>
+                <g>
+                  <circle cx="250" cy="318" r="8" fill="#707270" stroke="#fff" stroke-width="3"/>
+                  <rect x="188" y="272" width="124" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
+                  <text x="200" y="292" fill="#151715">Blue F-150 <tspan fill="#707270" font-weight="500" font-size="12">3m</tspan></text>
+                </g>
+                <g>
+                  <circle cx="118" cy="200" r="8" fill="#24ae56" stroke="#fff" stroke-width="3"/>
+                  <rect x="56" y="154" width="124" height="30" rx="7" fill="#fff" stroke="#000" stroke-opacity="0.18"/>
+                  <text x="68" y="174" fill="#151715">Box van <tspan fill="#707270" font-weight="500" font-size="12">62 mph</tspan></text>
+                </g>
               </g>
             </svg>
           </div>
@@ -76,89 +76,195 @@
             <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
             <div><strong>Truck 1 arrived</strong><span>Hammock Dunes HOA · 8:31 AM</span></div>
           </div>
+          <div class="phone">
+            <img src="img/hero-crew-today.png" width="390" height="434" alt="The crew's phone: today's job at Carter residence, 8:00 AM, with Route in Google Maps and Anything to add?">
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="tiles-band" aria-labelledby="h-tiles">
       <div class="wrap">
-        <p class="eyebrow">How it works</p>
-        <h2>Set up in the time it takes to park.</h2>
+        <h2 id="h-tiles" class="sr">What only Fleet Marshal does</h2>
+        <ul class="tiles">
+          <li>
+            <div class="shot"><img src="img/tile-crew-job.png" width="390" height="440" loading="lazy" alt="Crew's Today screen: Carter residence, 8:00 AM, Truck on site, Route in Google Maps."></div>
+            <h3>Your crew gets the job on their phone.</h3>
+          </li>
+          <li>
+            <div class="shot"><img src="img/tile-hours.png" width="390" height="440" loading="lazy" alt="Truck hours for the week: Chris Demo, 9 h 28 min, from the truck's first movement to its last stop."></div>
+            <h3>Hours come from the truck.</h3>
+          </li>
+          <li>
+            <div class="shot"><img src="img/tile-proof.png" width="390" height="440" loading="lazy" alt="Proof of service: each job with the date and time on site."></div>
+            <h3>Proof the job was done.</h3>
+          </li>
+          <li>
+            <div class="shot"><img src="img/tile-off-clock.png" width="390" height="440" loading="lazy" alt="What my boss sees: after hours, the office can't see the truck; every look-up shows here."></div>
+            <h3>Off the clock is off the map.</h3>
+          </li>
+        </ul>
+        <p class="also">Also: live map · mileage log · service reminders · theft alerts · fuel receipts · English &amp; Spanish</p>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="h-how">
+      <div class="wrap">
+        <h2 id="h-how">How it works.</h2>
         <ol class="steps">
-          <li><h3>Plug it in</h3></li>
-          <li><h3>Send the job</h3></li>
-          <li><h3>It logs itself</h3></li>
+          <li>
+            <div class="pic">
+              <svg viewBox="0 0 390 370" role="img" aria-label="A small box labelled Truck 1 with the tracker in it.">
+                <rect width="390" height="370" fill="#e8ebe9"/>
+                <g transform="translate(70 92)">
+                  <path d="M0 70 L125 20 L250 70 L125 120 Z" fill="#f7f8f7" stroke="#151715" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M0 70 L0 170 L125 220 L125 120 Z" fill="#dfe3e0" stroke="#151715" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M250 70 L250 170 L125 220 L125 120 Z" fill="#cdd3cf" stroke="#151715" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M62 45 L187 95" stroke="#26593b" stroke-width="16" stroke-linecap="butt"/>
+                  <g transform="translate(150 132) skewY(-21.8)">
+                    <rect x="0" y="0" width="80" height="34" rx="4" fill="#fff" stroke="#151715" stroke-width="2"/>
+                    <text x="40" y="23" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="16" fill="#151715">Truck 1</text>
+                  </g>
+                </g>
+                <g transform="translate(232 58) rotate(14)">
+                  <rect x="0" y="0" width="92" height="58" rx="10" fill="#2f3230"/>
+                  <rect x="14" y="58" width="64" height="20" rx="3" fill="#2f3230"/>
+                  <rect x="22" y="64" width="48" height="8" rx="2" fill="#4a4e4b"/>
+                  <circle cx="20" cy="18" r="4" fill="#26593b"/>
+                </g>
+              </svg>
+            </div>
+            <h3>We mail you a tracker.</h3>
+          </li>
+          <li>
+            <div class="pic">
+              <svg viewBox="0 0 390 370" role="img" aria-label="The tracker plugging into the port under a truck's dashboard.">
+                <rect width="390" height="370" fill="#e8ebe9"/>
+                <path d="M0 0 H390 V150 C300 175 90 175 0 150 Z" fill="#3a3e3b"/>
+                <path d="M0 150 C90 175 300 175 390 150" fill="none" stroke="#151715" stroke-width="3"/>
+                <g transform="translate(135 150)">
+                  <path d="M0 0 H120 L108 46 H12 Z" fill="#1f2220" stroke="#151715" stroke-width="3" stroke-linejoin="round"/>
+                  <g fill="#8a908c">
+                    <rect x="20" y="10" width="6" height="10" rx="1"/><rect x="32" y="10" width="6" height="10" rx="1"/><rect x="44" y="10" width="6" height="10" rx="1"/><rect x="56" y="10" width="6" height="10" rx="1"/><rect x="68" y="10" width="6" height="10" rx="1"/><rect x="80" y="10" width="6" height="10" rx="1"/><rect x="92" y="10" width="6" height="10" rx="1"/>
+                    <rect x="24" y="27" width="6" height="10" rx="1"/><rect x="36" y="27" width="6" height="10" rx="1"/><rect x="48" y="27" width="6" height="10" rx="1"/><rect x="60" y="27" width="6" height="10" rx="1"/><rect x="72" y="27" width="6" height="10" rx="1"/><rect x="84" y="27" width="6" height="10" rx="1"/>
+                  </g>
+                </g>
+                <g transform="translate(141 236)">
+                  <rect x="12" y="0" width="84" height="24" rx="3" fill="#2f3230"/>
+                  <rect x="0" y="22" width="108" height="66" rx="12" fill="#2f3230"/>
+                  <circle cx="22" cy="44" r="5" fill="#26593b"/>
+                </g>
+                <path d="M195 228 V198" stroke="#26593b" stroke-width="6" stroke-linecap="round"/>
+                <path d="M181 210 L195 194 L209 210" fill="none" stroke="#26593b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Plug it in under the dash.</h3>
+          </li>
+          <li>
+            <div class="pic"><img src="img/step-send-job.png" width="390" height="370" loading="lazy" alt="New job: customer, address, Find on map."></div>
+            <h3>Send the job.</h3>
+          </li>
+          <li>
+            <div class="pic"><img src="img/step-day-sheet.png" width="390" height="370" loading="lazy" alt="Day sheet: 3 trucks out, 5 of 5 jobs visited, miles and time at jobs for each truck."></div>
+            <h3>It logs itself.</h3>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section class="band">
+    <section class="compare" id="compare" aria-labelledby="h-compare">
       <div class="wrap">
-        <p class="eyebrow">What you get</p>
-        <h2>Everything a small fleet needs.</h2>
-        <div class="feats">
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.400-6.5 11-6.500 11z"/><circle cx="12" cy="10" r="2.500"/></svg>
-            <h3>Live map</h3>
+        <h2 id="h-compare">How we stack up.</h2>
+        <div class="chips rivals" role="group" aria-label="Compare with">
+          <button type="button" data-rival="linxup" aria-pressed="true">Linxup</button>
+          <button type="button" data-rival="verizon" aria-pressed="false">Verizon</button>
+          <button type="button" data-rival="samsara" aria-pressed="false">Samsara</button>
+        </div>
+        <div class="vs-wrap">
+          <table class="vs" id="vs" data-rival="linxup">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr">What</span></th>
+                <th scope="col" class="fm">Fleet Marshal</th>
+                <th scope="col" data-col="linxup">Linxup</th>
+                <th scope="col" data-col="verizon">Verizon Connect</th>
+                <th scope="col" data-col="samsara">Samsara</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Per truck, per month</th><td class="fm"><span data-price-sub>$19.99</span></td><td data-col="linxup">$25</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$27–33</td></tr>
+              <tr><th scope="row">Tracker</th><td class="fm"><span data-price-fee>$24.99</span>, yours</td><td data-col="linxup">$69</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$99–148</td></tr>
+              <tr><th scope="row">Contract</th><td class="fm">None</td><td data-col="linxup">None, or 2–3 yr</td><td data-col="verizon">3-yr default</td><td data-col="samsara">3 yr</td></tr>
+              <tr><th scope="row">Jobs on the crew's phone</th><td class="fm">Included</td><td data-col="linxup">Paid add-on</td><td data-col="verizon">Separate app</td><td data-col="samsara">Driver app</td></tr>
+              <tr><th scope="row">Pause a truck free</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
+              <tr><th scope="row">Off the clock = off the map</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
+              <tr><th scope="row">5 trucks, year one</th><td class="fm">$1,324</td><td data-col="linxup">$1,845</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$2,115+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cheaper">Just want dots on a map? Cheaper trackers exist. None we checked puts the job on your crew's phone.</p>
+        <details class="sources">
+          <summary>As of Dec 2026 · Sources</summary>
+          <ul>
+            <li>Linxup: <a href="https://www.linxup.com/pricing" rel="noopener nofollow">linxup.com/pricing</a>, <a href="https://www.linxup.com/faq/pricing" rel="noopener nofollow">linxup.com/faq/pricing</a>, <a href="https://tech.co/fleet-management/linxup-review" rel="noopener nofollow">tech.co Linxup review</a>, <a href="https://www.linxup.com/features/dispatch" rel="noopener nofollow">linxup.com/features/dispatch</a></li>
+            <li>Verizon Connect: <a href="https://www.techradar.com/reviews/verizon-connect" rel="noopener nofollow">TechRadar Verizon Connect review</a>, <a href="https://apps.apple.com/us/app/field-service-dispatch/id1458096849" rel="noopener nofollow">Reveal Field (App Store)</a></li>
+            <li>Samsara: <a href="https://tech.co/fleet-management/samsara-fleet-management-review" rel="noopener nofollow">tech.co Samsara review</a>, <a href="https://tech.co/fleet-management/samsara-vs-motive" rel="noopener nofollow">tech.co Samsara vs Motive</a>, <a href="https://apps.apple.com/us/app/samsara-driver/id1106069401" rel="noopener nofollow">Samsara Driver (App Store)</a></li>
+          </ul>
+          <p>Year one = 5 trucks × 12 months + 5 trackers, month to month where offered. "—" = not found on their public pages.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="h-pricing">
+      <div class="wrap">
+        <div class="pricing-side">
+          <h2 id="h-pricing">One price per truck.</h2>
+          <figure class="cancel-shot">
+            <img src="img/cancel-button.png" width="560" height="192" loading="lazy" alt="The Subscription card on your dashboard, with its Cancel subscription button.">
+            <figcaption>This is the cancel button. It's not hidden.</figcaption>
+          </figure>
+        </div>
+        <div class="plan">
+          <div class="plan-count">
+            <div class="stepper">
+              <button type="button" id="fewer" aria-label="One truck fewer">−</button>
+              <output id="count" for="fewer more" aria-live="polite">4</output>
+              <button type="button" id="more" aria-label="One truck more">+</button>
+            </div>
+            <span id="count-word">trucks</span>
           </div>
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>
-            <h3>Job dispatch</h3>
+          <div>
+            <div class="amount"><span id="total-month">$79.96</span> <small>a month</small></div>
+            <p class="once"><span id="total-once">$99.96</span> once for <span id="count-trackers">4 trackers</span></p>
           </div>
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <h3>Time on site</h3>
-          </div>
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
-            <h3>Mileage log</h3>
-          </div>
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6.500a4 4 0 00-5.300 5.300L3 18l3 3 6.200-6.200a4 4 0 005.300-5.300L15 12l-3-3 2.500-2.500z"/></svg>
-            <h3>Service reminders</h3>
-          </div>
-          <div class="feat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            <h3>Security alerts</h3>
-          </div>
+          <hr>
+          <ul class="checks">
+            <li>No contract. Cancel any time.</li>
+            <li>Price locked while you stay.</li>
+            <li>30-day money back.</li>
+            <li>Pause a truck free in the off-season.</li>
+            <li>The tracker is yours.</li>
+            <li>Dead tracker while subscribed? We'll replace it.</li>
+            <li>Your records: download any time, kept 12 months after you leave.</li>
+          </ul>
+          <a class="button primary" id="plan-go" href="signup.html?trucks=4">Get started</a>
+          <p class="small">For businesses with work vehicles. <a href="terms.html">Terms</a></p>
         </div>
       </div>
     </section>
 
-    <section class="pricing" id="pricing">
+    <section class="faq" id="faq" aria-labelledby="h-faq">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">Pricing</p>
-          <h2>One price per truck.</h2>
-          <p class="lead">Every feature. Unlimited crew logins.</p>
-          <details class="fine">
-            <summary>The terms, in plain words</summary>
-            <ul class="terms">
-              <li><strong>Month to month. No contract.</strong> Cancel any time from your dashboard. No phone call, no notice period.</li>
-              <li><strong>Your price is locked.</strong> The per-truck price you sign up at stays the same for as long as you stay subscribed.</li>
-              <li><strong>30-day refund.</strong> Send the tracker back in your first 30 days and we refund your first month and the setup fee in full. After that, no refunds for part months.</li>
-              <li><strong>Pause for the season.</strong> Park a truck for the winter or the summer and pause it for up to 6 months a year. A paused truck is free, and still alerts you if it moves.</li>
-              <li><strong>The tracker is yours to keep.</strong> If you cancel, we switch off its connection. Nothing to send back.</li>
-              <li><strong>Your records stay yours.</strong> Download trips, mileage and job visits any time, and for 12 months after you cancel.</li>
-            </ul>
-          </details>
-        </div>
-        <div class="plan">
-          <div>
-            <div class="amount" id="price-sub">…</div>
-            <p class="once" id="price-fee"></p>
-          </div>
-          <hr>
-          <ul class="checks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>No contract. Cancel anytime.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Your price stays locked.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>30-day money back.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Pause a truck free in the off-season.</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>The tracker is yours to keep.</li>
-          </ul>
-          <a class="button primary" href="signup.html">Get started</a>
-          <p id="price-note" class="note hidden"></p>
-          <p class="small">For businesses, including one-truck owner-operators.</p>
+        <h2 id="h-faq">Questions.</h2>
+        <div class="qa">
+          <details><summary>How do I get the trackers?</summary><p>We mail one per truck after you sign up, already set up for your trucks.</p></details>
+          <details><summary>Will it fit my trucks?</summary><p>Cars, pickups and vans from 1996 on have the port. Big diesels with a round 9-pin port need an adapter. Ask us.</p></details>
+          <details><summary>Do I need a SIM or a data plan?</summary><p>No. The tracker's connection is in the monthly price.</p></details>
+          <details><summary>What if a tracker dies?</summary><p>Dead tracker while subscribed? We'll replace it.</p></details>
+          <details><summary>What do my guys need?</summary><p>The free app, signed in with their phone number. English or Spanish.</p></details>
+          <details><summary>Will my crew hate it?</summary><p>Off the clock is off the map, and they can see exactly what you see.</p></details>
+          <details><summary>How do I cancel?</summary><p>One button on your dashboard. No call. You keep the trackers and can download your records for 12 months.</p></details>
+          <details><summary>Do you sell my data?</summary><p>No. No ads, no camera, no microphone.</p></details>
         </div>
       </div>
     </section>
@@ -170,7 +276,7 @@
             <h2>Stuck in a contract?</h2>
             <p>Find your last day to cancel. Free, no sign-up.</p>
           </div>
-          <a class="button amber" href="switch.html">Check my date</a>
+          <a class="button light" href="switch.html">Check my date</a>
         </div>
       </div>
     </section>
@@ -179,29 +285,19 @@
   <footer class="site">
     <div class="wrap">
       <img src="logo.png" alt="Fleet Marshal" width="600" height="98">
-      <div class="links">
-        <span id="support-line"></span>
-        <a href="dashboard.html">Billing</a>
-        <a href="privacy.html">Privacy</a>
-      </div>
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="Legal and support">
+        <a href="terms.html" data-keep-app data-sales>Terms</a>
+        <a href="privacy.html" data-keep-app>Privacy</a>
+        <a href="delete-account.html" data-keep-app>Delete account</a>
+        <a href="dashboard.html" data-sales>Billing</a>
+        <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485" data-support-sms>Text (515) 601-8485</a>
+      </nav>
     </div>
   </footer>
 
   <script src="config.js"></script>
-  <script type="module">
-    import { $, billing, money, setNote, supportLine } from './shared.js';
-    const small = (text) => Object.assign(document.createElement('small'), { textContent: text });
-    const bold = (text) => Object.assign(document.createElement('b'), { textContent: text });
-    try {
-      const p = await billing('prices');
-      $('price-sub').replaceChildren(money(p.subscription.amount, p.subscription.currency), small(` / truck / ${p.subscription.interval}`));
-      $('price-fee').replaceChildren('Plus ', bold(money(p.initiation.amount, p.initiation.currency)), ' once per truck for the tracker.');
-      const line = supportLine(p.support);
-      if (line) $('support-line').replaceChildren(line);
-    } catch {
-      $('price-sub').textContent = '—';
-      setNote($('price-note'), "Prices can't be shown right now. You'll see the exact total before you pay.", 'info');
-    }
-  </script>
+  <script type="module" src="home.js"></script>
 </body>
 </html>

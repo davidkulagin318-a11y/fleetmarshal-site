@@ -2,6 +2,13 @@
 // the billing function, and a few small helpers.
 import { createClient } from './vendor/supabase.js';
 
+// Never inside someone else's frame (clickjacking). site.js hides the page
+// first; this stops the module too.
+if (window.top !== window.self) {
+  document.documentElement.remove();
+  throw new Error('framed');
+}
+
 export const config = window.FLEET_CONFIG;
 export const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 
@@ -66,8 +73,34 @@ export async function billing(action, body = {}) {
 /** The signed-in person's company and role (null if this number has none). */
 export async function membership() {
   const { data, error } = await supabase.rpc('claim_membership');
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.warn('claim_membership:', error.message);
+    throw new Error("Couldn't load your account. Check your connection and refresh.");
+  }
   return data;
+}
+
+const isRateLimit = (error) => error?.status === 429 || /rate|too many|security purposes/i.test(error?.message ?? '');
+
+/**
+ * The words a visitor sees when the code can't be sent. The provider's own
+ * message can name our accounts and setup, so it goes to the console only
+ * (the same rule as the app's sign-in screen).
+ */
+export function sendCodeError(error) {
+  console.warn('sign-in code not sent:', error?.status, error?.message);
+  if (isRateLimit(error)) return 'Too many tries. Wait a few minutes, then try again.';
+  if (/invalid.*phone|phone.*invalid/i.test(error?.message ?? '')) return 'Enter your 10-digit mobile number.';
+  return "Couldn't send the code. Try again.";
+}
+
+/** Sign out on this browser only. Works offline and leaves the person's phone signed in. */
+export async function signOutHere() {
+  try {
+    await supabase.auth.signOut({ scope: 'local' });
+  } catch (e) {
+    console.warn('sign out:', e);
+  }
 }
 
 /**
@@ -85,7 +118,7 @@ export function phoneSignIn(root, onSignedIn) {
     q('send').disabled = true;
     const { error } = await supabase.auth.signInWithOtp({ phone });
     q('send').disabled = false;
-    if (error) return setNote(note, error.message || "Couldn't send the code.");
+    if (error) return setNote(note, sendCodeError(error));
     setNote(note, `We texted a code to ${prettyPhone(phone)}.`, 'info');
     show(q('code-step'));
     q('code').focus();
@@ -95,7 +128,10 @@ export function phoneSignIn(root, onSignedIn) {
     q('verify').disabled = true;
     const { error } = await supabase.auth.verifyOtp({ phone, token: q('code').value.trim(), type: 'sms' });
     q('verify').disabled = false;
-    if (error) return setNote(note, "That code didn't work. Check it, or send a new one.");
+    if (error) {
+      if (isRateLimit(error)) return setNote(note, 'Too many tries. Wait a few minutes, then try again.');
+      return setNote(note, "That code didn't work. Check it, or send a new one.");
+    }
     setNote(note, '');
     onSignedIn();
   });
@@ -109,13 +145,33 @@ export function phoneSignIn(root, onSignedIn) {
 export function supportLine(support, lead = 'Questions?') {
   if (!support || (!support.sms && !support.email)) return null;
   const ways = [];
-  if (support.sms) ways.push(['text ', el('a', { href: `sms:+${support.sms}` }, prettyPhone(support.sms))]);
+  if (support.sms) ways.push(['text ', el('a', { href: `sms:+${support.sms.length === 10 ? `1${support.sms}` : support.sms}` }, prettyPhone(support.sms))]);
   if (support.email) ways.push(['email ', el('a', { href: `mailto:${support.email}` }, support.email)]);
   ways[0][0] = ways[0][0][0].toUpperCase() + ways[0][0].slice(1);
   const line = el('span', {}, `${lead} `);
   ways.forEach(([verb, link], i) => line.append(i ? ' or ' : '', verb, link));
   line.append(`. We answer within ${support.reply_within || 'one business day'}.`);
   return line;
+}
+
+/**
+ * The footer's support email and text number are written into every page.
+ * When the server has a different contact (platform_settings), use that.
+ */
+export function fillSupport(support) {
+  if (!support) return;
+  if (support.email) {
+    document.querySelectorAll('[data-support-email]').forEach((a) => {
+      a.href = `mailto:${support.email}`;
+      a.textContent = support.email;
+    });
+  }
+  if (support.sms) {
+    document.querySelectorAll('[data-support-sms]').forEach((a) => {
+      a.href = `sms:+${support.sms.length === 10 ? `1${support.sms}` : support.sms}`;
+      a.textContent = `Text ${prettyPhone(support.sms)}`;
+    });
+  }
 }
 
 /** Hand the browser a file to save. */

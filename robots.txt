@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /app/
+Disallow: /job.html
+Disallow: /track.html
+Disallow: /proof.html
+Disallow: /calendar.html
+
+Sitemap: https://fleetmarshalapp.com/sitemap.xml

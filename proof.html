@@ -61,7 +61,7 @@
       en: {
         kicker: 'Proof of service', customer: 'Customer', address: 'Address', date: 'Date', crew: 'Crew',
         visits: 'Truck visits', truck: 'Truck', arrived: 'Arrived', left: 'Left', time: 'Time on site',
-        still: 'Still there', total: 'Total on site: {0}', noVisits: 'No truck visit was recorded for this job.',
+        still: 'Still there', leftBy: 'left by {0} (signal gap)', total: 'Total on site: {0}', noVisits: 'No truck visit was recorded for this job.',
         gps: 'Arrival and departure times were recorded automatically by the truck’s GPS tracker.',
         work: 'What was done', photos: 'Photos', before: 'Before', after: 'After', photo: 'Photo',
         print: 'Print or save as PDF', min: '{0} min', hmin: '{0} h {1} min',
@@ -71,7 +71,7 @@
       es: {
         kicker: 'Comprobante de servicio', customer: 'Cliente', address: 'Dirección', date: 'Fecha', crew: 'Equipo',
         visits: 'Visitas del camión', truck: 'Camión', arrived: 'Llegó', left: 'Salió', time: 'Tiempo en el sitio',
-        still: 'Sigue ahí', total: 'Total en el sitio: {0}', noVisits: 'No se registró ninguna visita del camión para este trabajo.',
+        still: 'Sigue ahí', leftBy: 'se fue antes de las {0} (sin señal)', total: 'Total en el sitio: {0}', noVisits: 'No se registró ninguna visita del camión para este trabajo.',
         gps: 'Las horas de llegada y salida las registró automáticamente el rastreador GPS del camión.',
         work: 'Lo que se hizo', photos: 'Fotos', before: 'Antes', after: 'Después', photo: 'Foto',
         print: 'Imprimir o guardar como PDF', min: '{0} min', hmin: '{0} h {1} min',
@@ -134,10 +134,20 @@
       $('crew').textContent = crew.join(', ');
       $('crew-row').classList.toggle('hidden', crew.length === 0);
 
-      const visits = data.visits ?? [];
+      // Back-to-back visits by the same truck (under 10 minutes apart) read as one (F04-12).
+      const visits = [];
+      for (const v of [...(data.visits ?? [])].sort((a, b) => String(a.arrived_at).localeCompare(String(b.arrived_at)))) {
+        const prev = [...visits].reverse().find((p) => p.truck === v.truck);
+        if (prev && prev.departed_at && Date.parse(v.arrived_at) - Date.parse(prev.departed_at) < 600000) {
+          prev.departed_at = v.departed_at;
+          prev.estimated = v.estimated;
+          prev.minutes = v.departed_at == null ? null : (prev.minutes ?? 0) + (v.minutes ?? 0);
+        } else visits.push({ ...v });
+      }
       $('visits').replaceChildren(...visits.map((v) => {
         const tr = document.createElement('tr');
-        tr.append(cell(v.truck ?? ''), cell(clock(v.arrived_at)), cell(v.departed_at ? clock(v.departed_at) : t('still')),
+        tr.append(cell(v.truck ?? ''), cell(clock(v.arrived_at)),
+          cell(v.departed_at ? (v.estimated ? t('leftBy', clock(v.departed_at)) : clock(v.departed_at)) : t('still')),
           cell(v.minutes != null ? span(v.minutes) : '', 'num'));
         return tr;
       }));

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://sfxygdsbphfcyyoxjqks.supabase.co wss://sfxygdsbphfcyyoxjqks.supabase.co; img-src 'self' data: blob: https://api.mapbox.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Terms of service · Fleet Marshal</title>
+  <meta name="description" content="Fleet Marshal's terms in plain words: price per truck, no contract, 30-day refund, seasonal pause, the tracker is yours, your records for 12 months after you cancel.">
+  <meta name="theme-color" content="#26593b">
+  <link rel="canonical" href="https://fleetmarshalapp.com/terms.html">
+  <meta property="og:title" content="Fleet Marshal terms of service">
+  <meta property="og:description" content="The terms in plain words: no contract, 30-day refund, the tracker is yours.">
+  <meta property="og:image" content="https://fleetmarshalapp.com/og.png">
+  <meta property="og:url" content="https://fleetmarshalapp.com/terms.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Fleet Marshal</a>
+    <nav data-sales><a href="index.html#pricing">Pricing</a><a class="pill" href="signup.html">Get started</a></nav>
+  </header>
+
+  <main class="narrow">
+    <!--
+      FOR DAVID TO CONFIRM before Stripe goes live (have a lawyer read this page once):
+      - 30-day refund of the first month and the tracker fee, with the tracker sent back
+      - pause up to 183 days a year per truck, free (platform_settings.pause_days_per_year)
+      - "Dead tracker while subscribed? We'll replace it."
+      - records downloadable for 12 months after cancelling
+      - liability capped at what was paid in the last 3 months
+      - 30 days' notice of changes; price locked while subscribed
+      - governing law: Iowa (Ghost Systems LLC is an Iowa company)
+      No shipping time and no update rate are promised anywhere on purpose.
+    -->
+    <article class="prose">
+      <h1>Terms of service</h1>
+      <p class="lede">Last updated December 7, 2026. The whole deal, in plain words.</p>
+
+      <h2>Who we are</h2>
+      <p>Fleet Marshal is made by Ghost Systems LLC, an Iowa company ("we"). These terms are between us and the business that signs up ("you").</p>
+
+      <h2>What you pay</h2>
+      <p><strong><span data-price-sub>$19.99</span> per truck per month</strong>, plus <strong><span data-price-fee>$24.99</span> once per truck</strong> for its tracker. Billed monthly by Stripe to the card you choose, plus any sales tax.</p>
+
+      <h2>No contract</h2>
+      <p>Month to month. Cancel any time from your dashboard, with no fee and no phone call. You keep access until the end of the month you paid for.</p>
+
+      <h2>30-day refund</h2>
+      <p>Not for you? Send the trackers back within 30 days of signing up and we refund your first month and the tracker fee. After that, there are no refunds for part of a month.</p>
+
+      <h2>Pause a truck</h2>
+      <p>Park a truck for the season and pause it from your dashboard: it's free while paused, for up to 183 days a year per truck.</p>
+
+      <h2>The tracker</h2>
+      <p>It's yours to keep. Dead tracker while subscribed? We'll replace it. When you cancel, we switch off its connection.</p>
+
+      <h2>Your records</h2>
+      <p>Your trips, mileage, hours and job records belong to you. Download them any time, and for 12 months after you cancel.</p>
+
+      <h2>Use it legally</h2>
+      <p>Put trackers only in vehicles your business owns or controls. Tell your crew the trucks are tracked; the app gives them a plain notice and shows them what you see. Follow your state's rules on tracking employees.</p>
+
+      <h2>Not for emergencies</h2>
+      <p>Locations can be late or missing. Don't rely on Fleet Marshal for anyone's safety or in an emergency.</p>
+
+      <h2>Limits</h2>
+      <p>The service is provided as it is. Our total liability is limited to what you paid us in the last 3 months.</p>
+
+      <h2>Changes</h2>
+      <p>We'll email the account owner 30 days before any change that matters. Your price per truck stays locked while you stay subscribed.</p>
+
+      <h2>Law</h2>
+      <p>These terms are governed by the laws of the State of Iowa.</p>
+
+      <h2>Questions</h2>
+      <p>Email <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>. Our <a href="privacy.html" data-keep-app>privacy policy</a> says what we collect and how to delete it.</p>
+    </article>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="Legal and support">
+        <a href="terms.html" data-keep-app data-sales>Terms</a>
+        <a href="privacy.html" data-keep-app>Privacy</a>
+        <a href="delete-account.html" data-keep-app>Delete account</a>
+        <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485" data-support-sms>Text (515) 601-8485</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="terms.js"></script>
+</body>
+</html>

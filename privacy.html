@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy policy · {app}</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://sfxygdsbphfcyyoxjqks.supabase.co wss://sfxygdsbphfcyyoxjqks.supabase.co; img-src 'self' data: blob: https://api.mapbox.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Privacy policy · Fleet Marshal</title>
   <meta name="description" content="What Fleet Marshal collects, what it never collects, who can see it, and how to export or delete it.">
+  <meta name="theme-color" content="#26593b">
+  <link rel="canonical" href="https://fleetmarshalapp.com/privacy.html">
+  <meta property="og:title" content="Fleet Marshal privacy policy">
+  <meta property="og:description" content="We track trucks, not people. What we collect, what we never collect, and how to delete it.">
+  <meta property="og:image" content="https://fleetmarshalapp.com/og.png">
+  <meta property="og:url" content="https://fleetmarshalapp.com/privacy.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html" data-app-name></a>
-    <nav><a href="index.html">Pricing</a></nav>
+    <a class="brand" href="index.html">Fleet Marshal</a>
+    <nav data-sales><a href="index.html#pricing">Pricing</a><a class="pill" href="signup.html">Get started</a></nav>
   </header>
 
   <main class="narrow">
     <article class="prose">
       <h1>Privacy policy</h1>
-      <p>Effective November 16, 2026. <span data-app-name></span> is a service of Ghost Systems LLC ("we"). It tracks company trucks for the business that owns them. This page says what we collect, what we never collect, who can see it and how to get it out or delete it.</p>
+      <p>Effective December 7, 2026. Fleet Marshal is a service of Ghost Systems LLC ("we"). It tracks company trucks for the business that owns them. This page says what we collect, what we never collect, who can see it and how to get it out or delete it.</p>
 
       <h2>The short version</h2>
       <ul>
@@ -26,6 +38,7 @@
         <li><strong>We don't sell data and we don't show ads.</strong></li>
         <li><strong>A connected calendar is read-only.</strong> We never write to it.</li>
         <li><strong>The records belong to the business.</strong> They can be downloaded at any time and deleted on request.</li>
+        <li><strong>A receipt photo is read by AI only if the person agrees first.</strong></li>
       </ul>
 
       <h2>What we collect</h2>
@@ -33,6 +46,7 @@
       <p><strong>From a phone, only on a tap:</strong> the phone's location at the moment someone taps "I'm there now", looks up an address, or clocks in at a job (if the business has turned the time clock on). The app has no background location.</p>
       <p><strong>Account details:</strong> each person's name and mobile number (the number is how they sign in), their role, their language, and a notification token for their phone. For the business: its name, time zone, working hours, billing email and the address trackers are shipped to.</p>
       <p><strong>What the business puts in:</strong> trucks, jobs, customer names, addresses and phone numbers, notes, saved places, who is in which truck, service records, papers with dates, fuel receipts, what was done on a job, and photos (receipts, papers, and before and after photos of a job).</p>
+      <p><strong>Street addresses for stops:</strong> looked up from the truck's position with OpenStreetMap's public service. Only the position is sent, never a name.</p>
       <p><strong>Payments:</strong> handled by Stripe on this website. We never see or store a card number.</p>
       <p><strong>Website:</strong> no advertising or tracking cookies. The pages keep your sign-in and language choice in your browser.</p>
 
@@ -60,19 +74,27 @@
       <p><strong>Off-hours privacy:</strong> the owner can switch it on for a truck that goes home with its driver. Outside working hours that truck is off the map and its trips are not shown. A look-up is possible, is limited in time, needs a reason and is logged where the crew can see it.</p>
       <p><strong>Links the business sends:</strong> a job link, an "on my way" link or a proof-of-service link shows only that one job to whoever has the link, and stops working when it expires.</p>
       <p><strong>Other businesses:</strong> never. Each company's data is walled off from every other company's.</p>
-      <p><strong>Companies that help us run the service</strong> and handle data only to do that: Supabase (database and file storage), Stripe (payments), Twilio (sign-in text messages), Apple, Google and Expo (delivering notifications), Mapbox, Apple and Google (maps and address look-up), and Anthropic (reading the totals off a fuel receipt photo when someone scans one).</p>
+      <p><strong>Companies that help us run the service</strong> and handle data only to do that: Supabase (database and file storage), DigitalOcean (hosts the server the trackers report to), Stripe (payments), Twilio (sign-in text messages), Apple, Google and Expo (delivering notifications), Mapbox, Apple and Google (maps and address look-up), and Anthropic (reading the totals off a fuel receipt photo). Each is bound by contract to protect the data at least as well as this policy does.</p>
+      <p><strong>Receipt photos and AI:</strong> before the first scan, the app asks. Only if the person agrees is the photo sent to Claude, an AI from Anthropic, which reads the station, total, gallons and date and sends them back. If they say no, they type the numbers in and no photo is sent.</p>
       <p>We may disclose information when the law requires it. We don't sell or rent it to anyone.</p>
 
+      <h2>How we protect it</h2>
+      <p>Data is encrypted in transit (HTTPS) and at rest, and each company's data is walled off from every other company's by database rules.</p>
+      <p><strong>The tracker server</strong> passes each report straight to our database. Raw tracker reports are not stored on the tracker server. A copy of each raw report is kept in our database for 7 days to fix tracker problems, then deleted.</p>
+
       <h2>How long we keep it</h2>
-      <p>For as long as the business is a customer. After a business cancels, its owner can still sign in on this website and download its records for 12 months; after that we may delete them. Anyone can delete their own account from Settings in the app. When an owner deletes the account, the whole company's data is deleted.</p>
+      <p>For as long as the business is a customer. After a business cancels, its owner can still sign in on this website and download its records for 12 months; after that we may delete them. Anyone can delete their own account in the app (More → Delete my account). When an owner deletes the account, the whole company's data is deleted. Deleted data leaves our backups within 30 days. Stripe keeps payment records as tax law requires.</p>
 
       <h2>Your choices</h2>
       <ul>
         <li><strong>Download:</strong> the owner can export trips, mileage, job visits, service and fuel from the dashboard on this website.</li>
-        <li><strong>Delete:</strong> Settings → Delete account in the app, or ask us.</li>
+        <li><strong>Delete:</strong> More → Delete my account in the app, or see <a href="delete-account.html" data-keep-app>how to delete your account</a> (works without the app too).</li>
         <li><strong>Disconnect a calendar:</strong> Company → Calendar in the app.</li>
-        <li><strong>If you drive a tracked truck:</strong> your employer decides whether and how company vehicles are tracked. Ask them first; we will help them answer.</li>
       </ul>
+
+      <h2>If you employ the drivers</h2>
+      <p>The business that signs up decides which vehicles are tracked and is the one responsible to its workers. It must tell its crew the trucks are tracked, get any consent its state requires, and track only vehicles it owns or controls. The app shows every crew member a plain notice of what is tracked before they start, and "What my boss sees" afterwards.</p>
+      <p><strong>If you drive a tracked truck:</strong> your employer decides how company vehicles are tracked, and your requests about that data go to them first. We help them answer, and you can always reach us below.</p>
 
       <h2>Children</h2>
       <p>The service is for businesses and the adults who work for them. It is not meant for anyone under 16.</p>
@@ -81,24 +103,24 @@
       <p>If this policy changes in a way that matters, we will say so in the app or by email to the owner before it takes effect.</p>
 
       <h2>Contact</h2>
-      <p>Ghost Systems LLC. <span id="support-line">Use "Get help" in the app's Settings.</span></p>
+      <p>Ghost Systems LLC, Iowa. Email <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>, or use "Get help" in the app. We answer within one business day.</p>
     </article>
   </main>
 
-  <footer class="foot">
-    <a href="index.html">Pricing</a>
-    <a href="privacy.html">Privacy</a>
+  <footer class="site">
+    <div class="wrap">
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="Legal and support">
+        <a href="terms.html" data-keep-app data-sales>Terms</a>
+        <a href="privacy.html" data-keep-app>Privacy</a>
+        <a href="delete-account.html" data-keep-app>Delete account</a>
+        <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485" data-support-sms>Text (515) 601-8485</a>
+      </nav>
+    </div>
   </footer>
 
   <script src="config.js"></script>
-  <script type="module">
-    import { $, billing, supportLine } from './shared.js';
-    try {
-      const line = supportLine((await billing('prices')).support, 'Questions about privacy?');
-      if (line) $('support-line').replaceChildren(line);
-    } catch {
-      // The page reads the same without it.
-    }
-  </script>
+  <script type="module" src="privacy.js"></script>
 </body>
 </html>

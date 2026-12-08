@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://sfxygdsbphfcyyoxjqks.supabase.co wss://sfxygdsbphfcyyoxjqks.supabase.co; img-src 'self' data: blob: https://api.mapbox.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Get the app · Fleet Marshal</title>
+  <meta name="description" content="Get the Fleet Marshal app for your phone, or use it in this browser.">
+  <meta name="theme-color" content="#26593b">
+  <link rel="canonical" href="https://fleetmarshalapp.com/get">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Fleet Marshal</a>
+  </header>
+
+  <main class="narrow">
+    <section class="card signin" aria-live="polite">
+      <h1 id="title" style="font-size:24px;margin:0">Get Fleet Marshal</h1>
+      <p class="dim">Sign in with your mobile number. You get a code by text, no password.</p>
+      <div style="display:grid;gap:10px">
+        <a class="button primary hidden" id="ios" href="#">Get it for iPhone</a>
+        <a class="button primary hidden" id="android" href="#">Get it for Android</a>
+        <a class="button" id="web" href="app/">Use it in this browser</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="Legal and support">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="delete-account.html">Delete account</a>
+        <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485" data-support-sms>Text (515) 601-8485</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="get.js"></script>
+</body>
+</html>

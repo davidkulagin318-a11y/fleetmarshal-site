@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Tracker orders · {app}</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://sfxygdsbphfcyyoxjqks.supabase.co wss://sfxygdsbphfcyyoxjqks.supabase.co; img-src 'self' data: blob: https://api.mapbox.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Fleet Marshal</title>
+  <meta name="theme-color" content="#26593b">
+  <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="site.js"></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="index.html" data-app-name></a>
+    <a class="brand" href="index.html">Fleet Marshal</a>
     <nav><button id="sign-out" class="hidden">Sign out</button></nav>
   </header>
 
-  <main>
-    <h1>Tracker orders</h1>
-    <p class="dim">Yours only. Every paid signup and every "add trucks" lands here with where to send the trackers.</p>
-    <p id="banner" class="note hidden"></p>
+  <main class="admin">
+    <h1>Admin</h1>
+    <p id="banner" class="note hidden" role="status"></p>
 
-    <section class="card hidden" id="sign-in" style="max-width:520px">
+    <section class="card signin hidden" id="sign-in">
       <h2>Sign in</h2>
       <label>Mobile number <input data-phone type="tel" autocomplete="tel" inputmode="tel"></label>
       <button data-send class="primary">Text me a code</button>
@@ -29,61 +33,53 @@
       <p data-note class="note hidden"></p>
     </section>
 
-    <section class="card hidden" id="orders-card">
-      <div class="list" id="orders"></div>
-    </section>
+    <div id="admin" class="hidden" style="display:grid;gap:16px">
+      <!-- Is everything running? -->
+      <section class="card" aria-labelledby="h-health">
+        <div class="row between"><h2 id="h-health">Health</h2><button type="button" class="quiet" id="refresh">Refresh</button></div>
+        <p id="health" class="health"></p>
+      </section>
+
+      <section class="card" aria-labelledby="h-orders">
+        <h2 id="h-orders">Tracker orders</h2>
+        <div class="list" id="orders"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-trackers">
+        <h2 id="h-trackers">Trackers to look at</h2>
+        <div id="overview"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-log">
+        <h2 id="h-log">Tracker log</h2>
+        <form id="log-form" class="row" style="align-items:flex-end">
+          <label class="grow">Tracker IMEI <input id="log-imei" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="15 digits from the sticker"></label>
+          <button class="primary">Show last 50 reports</button>
+        </form>
+        <div id="log" class="log"></div>
+      </section>
+
+      <details class="card fold" id="issues-card">
+        <summary><span><h2>Billing notes</h2> <span class="count" id="issues-count"></span></span></summary>
+        <div class="list" id="issues"></div>
+      </details>
+    </div>
   </main>
 
+  <footer class="site">
+    <div class="wrap">
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="Legal and support">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="delete-account.html">Delete account</a>
+        <a href="mailto:support@fleetmarshalapp.com" data-support-email>support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485" data-support-sms>Text (515) 601-8485</a>
+      </nav>
+    </div>
+  </footer>
+
   <script src="config.js"></script>
-  <script type="module">
-    import { $, el, phoneSignIn, setNote, show, supabase } from './shared.js';
-
-    const STATUS = { pending: ['To ship', 'warn'], shipped: ['Shipped', 'good'], delivered: ['Delivered', 'good'], cancelled: ['Cancelled', 'bad'] };
-    const day = (iso) => new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
-
-    function addressLines(order) {
-      const a = order.ship_to ?? {};
-      return [order.ship_to_name, a.line1, a.line2, [a.city, a.state, a.postal_code].filter(Boolean).join(', ')].filter(Boolean);
-    }
-
-    async function update(order, status, tracking) {
-      setNote($('banner'), '');
-      const { error } = await supabase.rpc('admin_update_shipment', { p_id: order.id, p_status: status, p_tracking: tracking });
-      if (error) return setNote($('banner'), error.message);
-      await load();
-    }
-
-    async function load() {
-      const { data: session } = await supabase.auth.getSession();
-      show($('sign-in'), !session.session);
-      show($('sign-out'), Boolean(session.session));
-      show($('orders-card'), false);
-      if (!session.session) return;
-
-      const { data, error } = await supabase.rpc('admin_shipments');
-      if (error) return setNote($('banner'), error.message === 'Not allowed' ? "This number isn't set up as an admin. See README, \"Filling tracker orders\"." : error.message);
-      show($('orders-card'));
-      $('orders').replaceChildren(
-        ...data.map((order) => {
-          const tracking = el('input', { placeholder: 'Tracking number', value: order.tracking_number ?? '', 'aria-label': `Tracking number for ${order.company_name}`, style: 'max-width:220px' });
-          return el('div', { class: 'item' },
-            el('div', { class: 'who' },
-              el('strong', {}, `${order.quantity} ${order.quantity === 1 ? 'tracker' : 'trackers'} · ${order.company_name}`),
-              ...addressLines(order).map((line) => el('span', { class: 'dim', style: 'display:block' }, line)),
-              el('span', { class: 'small' }, `Ordered ${day(order.created_at)}${order.billing_email ? ` · ${order.billing_email}` : ''}`)),
-            el('span', { class: `tag ${STATUS[order.status][1]}` }, STATUS[order.status][0]),
-            el('div', { class: 'row' },
-              tracking,
-              order.status === 'pending' ? el('button', { class: 'primary', onclick: () => update(order, 'shipped', tracking.value) }, 'Mark shipped') : null,
-              order.status === 'shipped' ? el('button', { onclick: () => update(order, 'delivered', tracking.value) }, 'Mark delivered') : null,
-              order.status !== 'pending' ? el('button', { onclick: () => update(order, 'pending', tracking.value) }, 'Back to "to ship"') : null));
-        }),
-        data.length === 0 ? el('p', { class: 'dim' }, 'No orders yet.') : null);
-    }
-
-    $('sign-out').addEventListener('click', async () => { await supabase.auth.signOut(); location.reload(); });
-    phoneSignIn($('sign-in'), load);
-    await load();
-  </script>
+  <script type="module" src="admin.js"></script>
 </body>
 </html>
