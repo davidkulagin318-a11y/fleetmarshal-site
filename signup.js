@@ -1,12 +1,13 @@
 // signup.html: phone sign-in, the business, then Stripe Checkout. The running
 // total at the top follows the truck count from the pricing card (?trucks=).
-import { $, billing, fillSupport, membership, money, phoneSignIn, setNote, show, supabase } from './shared.js';
+import { $, billing, fillSupport, membership, money, phoneSignIn, setNote, show, signOutHere, supabase } from './shared.js';
 
 const MAX = 50;
 const params = new URLSearchParams(location.search);
 if (params.get('checkout') === 'cancelled') show($('cancelled'));
 
-let trucks = Math.max(1, Math.min(MAX, Number(params.get('trucks')) || 2));
+// 4 by default, the same as the pricing card on the home page.
+let trucks = Math.max(1, Math.min(MAX, Number(params.get('trucks')) || 4));
 let sub = 1999; // cents; replaced by the live prices
 let fee = 2499;
 let currency = 'usd';
@@ -21,6 +22,11 @@ function draw() {
   $('count-word').textContent = trucks === 1 ? 'truck' : 'trucks';
   $('today').textContent = `${money(sub * trucks + fee * trackers, currency)} today`;
   $('monthly').textContent = `then ${money(sub * trucks, currency)}/mo`;
+  // What "today" is made of, and that tax (if any) comes on top at checkout.
+  const first = `first month ${money(sub * trucks, currency)}`;
+  $('breakdown').textContent = trackers > 0
+    ? `Today: ${trackers === 1 ? '1 tracker' : `${trackers} trackers`} ${money(fee * trackers, currency)} + ${first}. Plus sales tax where it applies.`
+    : `Today: ${first}. Plus sales tax where it applies.`;
   $('fewer').disabled = trucks <= min;
   $('more').disabled = trucks >= MAX;
   $('next-step').textContent = trackers > 0
@@ -50,11 +56,13 @@ billing('prices')
 
 async function afterSignIn() {
   const me = await membership().catch(() => null);
-  if (me && me.company.status !== 'inactive') return location.replace('dashboard.html');
+  // Crew or office first: their company is usually active, and they belong in the app, not on billing.
   if (me && me.role !== 'owner') {
-    show($('step-phone'), true);
-    return setNote(document.querySelector('[data-note]'), 'This number is already on a team as crew. Use a different number to sign up a business.');
+    $('team-name').textContent = me.company.name;
+    show($('step-phone'), false);
+    return show($('on-a-team'));
   }
+  if (me && me.company.status !== 'inactive') return location.replace('dashboard.html');
   if (me) { $('company').value = me.company.name; $('name').value = me.name; }
   quote = await billing('quote').catch(() => quote);
   if (quote.returning) {
@@ -67,6 +75,15 @@ async function afterSignIn() {
 }
 
 phoneSignIn($('step-phone'), afterSignIn);
+$('other-number').addEventListener('click', async () => {
+  await signOutHere();
+  show($('on-a-team'), false);
+  show($('step-phone'));
+  setNote(document.querySelector('[data-note]'), '');
+  document.querySelector('[data-code-step]').classList.add('hidden');
+  document.querySelector('[data-phone]').value = '';
+  document.querySelector('[data-phone]').focus();
+});
 const { data } = await supabase.auth.getSession();
 if (data.session) afterSignIn();
 

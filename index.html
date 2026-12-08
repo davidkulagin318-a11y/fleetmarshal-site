@@ -39,7 +39,7 @@
         <div class="hero-copy">
           <h1><span>Fleet tracking</span> <span>that doesn't suck.</span></h1>
           <p class="sub">They track the truck. We track the job.</p>
-          <p class="price-line"><span data-price-sub>$19.99</span> a truck a month. No contract.</p>
+          <p class="price-line"><span data-price-sub>$19.99</span> a truck a month + <span data-price-fee>$24.99</span> tracker, yours. No contract.</p>
           <div class="cta">
             <a class="button light" href="signup.html">Get started</a>
             <a class="button ghost" href="#how">See how it works</a>
@@ -48,8 +48,8 @@
 
         <div class="scene">
           <div class="map">
-            <!-- A real street map of Palm Coast, drawn by Mapbox. The pins sit on top. -->
-            <img src="https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/-81.2105,29.5745,12.6,0/640x500@2x?access_token=pk.eyJ1IjoiZGF2aWRrdWxhZ2luMzE4IiwiYSI6ImNtd2pzZ3EwOTAwcXYyeW9pamxhNGh2d2wifQ.HeBtrG2kFnGIIGTGPBoNZw" width="640" height="500" alt="">
+            <!-- A real street map of Ankeny, IA (where the jobs on the phone are), drawn by Mapbox. The pins sit on top. -->
+            <img src="https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/-93.6050,41.7290,12.6,0/640x500@2x?access_token=pk.eyJ1IjoiZGF2aWRrdWxhZ2luMzE4IiwiYSI6ImNtd2pzZ3EwOTAwcXYyeW9pamxhNGh2d2wifQ.HeBtrG2kFnGIIGTGPBoNZw" width="640" height="500" alt="">
             <svg viewBox="0 0 640 500" role="img" aria-label="A map with three trucks. Truck 1 has just arrived at a job.">
               <circle cx="520" cy="236" r="44" fill="#26593b" fill-opacity="0.16" stroke="#26593b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 6"/>
               <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="14" style="filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.25))">
@@ -74,7 +74,7 @@
           </div>
           <div class="toast" aria-hidden="true">
             <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-            <div><strong>Truck 1 arrived</strong><span>Hammock Dunes HOA · 8:31 AM</span></div>
+            <div><strong>Truck 1 arrived</strong><span>Carter residence · 7:58 AM</span></div>
           </div>
           <div class="phone">
             <img src="img/hero-crew-today.png" width="390" height="434" alt="The crew's phone: today's job at Carter residence, 8:00 AM, with Route in Google Maps and Anything to add?">
@@ -176,37 +176,44 @@
       <div class="wrap">
         <h2 id="h-compare">How we stack up.</h2>
         <div class="chips rivals" role="group" aria-label="Compare with">
-          <button type="button" data-rival="linxup" aria-pressed="true">Linxup</button>
+          <button type="button" data-rival="onestep" aria-pressed="true">One Step GPS</button>
+          <button type="button" data-rival="force" aria-pressed="false">Force Fleet</button>
+          <button type="button" data-rival="linxup" aria-pressed="false">Linxup</button>
           <button type="button" data-rival="verizon" aria-pressed="false">Verizon</button>
           <button type="button" data-rival="samsara" aria-pressed="false">Samsara</button>
         </div>
         <div class="vs-wrap">
-          <table class="vs" id="vs" data-rival="linxup">
+          <table class="vs" id="vs" data-rival="onestep">
             <thead>
               <tr>
                 <th scope="col"><span class="sr">What</span></th>
                 <th scope="col" class="fm">Fleet Marshal</th>
+                <th scope="col" data-col="onestep">One Step GPS</th>
+                <th scope="col" data-col="force">Force Fleet</th>
                 <th scope="col" data-col="linxup">Linxup</th>
                 <th scope="col" data-col="verizon">Verizon Connect</th>
                 <th scope="col" data-col="samsara">Samsara</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Per truck, per month</th><td class="fm"><span data-price-sub>$19.99</span></td><td data-col="linxup">$25</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$27–33</td></tr>
-              <tr><th scope="row">Tracker</th><td class="fm"><span data-price-fee>$24.99</span>, yours</td><td data-col="linxup">$69</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$99–148</td></tr>
-              <tr><th scope="row">Contract</th><td class="fm">None</td><td data-col="linxup">None, or 2–3 yr</td><td data-col="verizon">3-yr default</td><td data-col="samsara">3 yr</td></tr>
-              <tr><th scope="row">Jobs on the crew's phone</th><td class="fm">Included</td><td data-col="linxup">Paid add-on</td><td data-col="verizon">Separate app</td><td data-col="samsara">Driver app</td></tr>
-              <tr><th scope="row">Pause a truck free</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
-              <tr><th scope="row">Off the clock = off the map</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
-              <tr><th scope="row">5 trucks, year one</th><td class="fm">$1,324</td><td data-col="linxup">$1,845</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$2,115+</td></tr>
+              <tr><th scope="row">Per truck, per month</th><td class="fm"><span data-price-sub>$19.99</span></td><td data-col="onestep">$13.95</td><td data-col="force">$20 (paid yearly)</td><td data-col="linxup">$25</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$27–33</td></tr>
+              <tr><th scope="row">Tracker</th><td class="fm"><span data-price-fee>$24.99</span>, yours</td><td data-col="onestep">Free, goes back when you leave</td><td data-col="force">$59</td><td data-col="linxup">$69</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$99–148</td></tr>
+              <tr><th scope="row">Contract</th><td class="fm">None</td><td data-col="onestep">None</td><td data-col="force">None</td><td data-col="linxup">None, or 2–3 yr</td><td data-col="verizon">3-yr default</td><td data-col="samsara">3 yr</td></tr>
+              <tr><th scope="row">Jobs on the crew's phone</th><td class="fm">Included</td><td data-col="onestep">Stop assignment; no crew app found</td><td data-col="force">Driver app; no jobs found</td><td data-col="linxup">Paid add-on</td><td data-col="verizon">Separate app</td><td data-col="samsara">Driver app</td></tr>
+              <tr><th scope="row">Pause a truck free</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="onestep">—</td><td data-col="force">—</td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
+              <tr><th scope="row">Off the clock = off the map</th><td class="fm"><span class="yes" aria-label="Yes">✓</span></td><td data-col="onestep">—</td><td data-col="force">—</td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
+              <tr><th scope="row">Money back</th><td class="fm">30 days</td><td data-col="onestep">100 days</td><td data-col="force">30 days</td><td data-col="linxup">—</td><td data-col="verizon">—</td><td data-col="samsara">—</td></tr>
+              <tr><th scope="row">5 trucks, year one</th><td class="fm">$1,324</td><td data-col="onestep">$837</td><td data-col="force">$1,495</td><td data-col="linxup">$1,845</td><td data-col="verizon">Ask sales</td><td data-col="samsara">$2,115+</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cheaper">Just want dots on a map? Cheaper trackers exist. None we checked puts the job on your crew's phone.</p>
+        <p class="cheaper">Just want dots on a map? One Step GPS costs less. We put the job, hours and proof on your crew's phone.</p>
         <details class="sources">
           <summary>As of Dec 2026 · Sources</summary>
           <ul>
-            <li>Linxup: <a href="https://www.linxup.com/pricing" rel="noopener nofollow">linxup.com/pricing</a>, <a href="https://www.linxup.com/faq/pricing" rel="noopener nofollow">linxup.com/faq/pricing</a>, <a href="https://tech.co/fleet-management/linxup-review" rel="noopener nofollow">tech.co Linxup review</a>, <a href="https://www.linxup.com/features/dispatch" rel="noopener nofollow">linxup.com/features/dispatch</a></li>
+            <li>One Step GPS: <a href="https://onestepgps.com/pricing" rel="noopener nofollow">onestepgps.com/pricing</a>, <a href="https://apps.apple.com/us/app/one-step-gps-live-tracking/id1307133985" rel="noopener nofollow">One Step GPS (App Store)</a></li>
+            <li>Force Fleet (Mojio): <a href="https://forcefleet.com/pricing" rel="noopener nofollow">forcefleet.com/pricing</a> (Premium plan)</li>
+            <li>Linxup: <a href="https://www.linxup.com/pricing" rel="noopener nofollow">linxup.com/pricing</a>, <a href="https://www.linxup.com/faq/pricing" rel="noopener nofollow">linxup.com/faq/pricing</a>, <a href="https://tech.co/fleet-management/linxup-review" rel="noopener nofollow">tech.co Linxup review</a>, <a href="https://helpcenter.linxup.com/en_US/dispatch/dispatch" rel="noopener nofollow">Linxup help: Dispatch</a></li>
             <li>Verizon Connect: <a href="https://www.techradar.com/reviews/verizon-connect" rel="noopener nofollow">TechRadar Verizon Connect review</a>, <a href="https://apps.apple.com/us/app/field-service-dispatch/id1458096849" rel="noopener nofollow">Reveal Field (App Store)</a></li>
             <li>Samsara: <a href="https://tech.co/fleet-management/samsara-fleet-management-review" rel="noopener nofollow">tech.co Samsara review</a>, <a href="https://tech.co/fleet-management/samsara-vs-motive" rel="noopener nofollow">tech.co Samsara vs Motive</a>, <a href="https://apps.apple.com/us/app/samsara-driver/id1106069401" rel="noopener nofollow">Samsara Driver (App Store)</a></li>
           </ul>
@@ -241,7 +248,7 @@
           <ul class="checks">
             <li>No contract. Cancel any time.</li>
             <li>Price locked while you stay.</li>
-            <li>30-day money back.</li>
+            <li>30-day money back: send the trackers back.</li>
             <li>Pause a truck free in the off-season.</li>
             <li>The tracker is yours.</li>
             <li>Dead tracker while subscribed? We'll replace it.</li>

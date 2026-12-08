@@ -138,13 +138,18 @@ table.vs .yes { color: var(--accent-ink); font-weight: 800; }
   .toast { bottom: auto; top: 14px; left: 10px; padding: 10px 12px 10px 10px; }
   .tiles { grid-template-columns: 1fr; gap: 36px; }
   .tiles li { max-width: 420px; width: 100%; margin-inline: auto; }
-  .tiles .shot { aspect-ratio: 390 / 320; }
+  /* Whole phone screens at phone size: readable, never cut mid-row. */
+  .tiles .shot { aspect-ratio: 390 / 440; }
+  /* The cancel button picture: its left half (the card's title, the count and both buttons) at a readable size. */
+  .cancel-shot img { aspect-ratio: 560 / 290; object-fit: cover; object-position: left top; }
   .home .cta a.button { padding: 0 12px; font-size: 15px; }
   .steps { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
   .steps h3 { font-size: 16px; flex-direction: column; gap: 2px; }
   /* The table: Fleet Marshal and one rival, picked with the chips. */
   .rivals { display: flex; }
   table.vs th[data-col], table.vs td[data-col] { display: none; }
+  table.vs[data-rival="onestep"] [data-col="onestep"],
+  table.vs[data-rival="force"] [data-col="force"],
   table.vs[data-rival="linxup"] [data-col="linxup"],
   table.vs[data-rival="verizon"] [data-col="verizon"],
   table.vs[data-rival="samsara"] [data-col="samsara"] { display: table-cell; }

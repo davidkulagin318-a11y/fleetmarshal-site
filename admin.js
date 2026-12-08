@@ -69,7 +69,10 @@ async function loadHealth() {
   ];
   if (data.heard_30m != null) parts.push(`${data.heard_30m} heard in 30 min`);
   if (data.heard_24h != null) parts.push(`${data.heard_24h} in 24 h`);
+  if (data.quiet_parked_gt06_min != null) parts.push(`parked quiet after ${data.quiet_parked_gt06_min} min`);
+  if (data.sleepers) parts.push(`${data.sleepers} sleep when parked`);
   const nodes = [parts.join(' · ')];
+  if (data.feed_direct === false) nodes.push(el('span', { class: 'bad', style: 'display:block' }, 'Feed: fallback (function). Fine for up to 10 trackers. Run the tracker server update to switch to direct.'));
   if (data.checks_last_error) nodes.push(el('span', { class: 'bad', style: 'display:block' }, `Last error ${ago(data.checks_last_error_at)}: ${data.checks_last_error}`));
   $('health').replaceChildren(...nodes);
 }
@@ -190,6 +193,7 @@ async function loadOverview() {
 
 // ── One tracker's last 50 reports ─────────────────────────────────────────
 const ORDER = ['received_at', 'type', 'fix_time', 'server_time', 'valid', 'lat', 'lng', 'speed', 'ignition', 'power_v', 'charge', 'sats', 'rssi', 'alarms', 'result', 'reason'];
+const LABEL = { valid: 'GPS fix', sats: 'satellites', rssi: 'signal', power_v: 'power', reason: 'result' };
 
 async function showLog(imei) {
   const digits = String(imei).trim();
@@ -205,7 +209,7 @@ async function showLog(imei) {
   });
   const cell = (k, v) => (v == null ? '' : /(_at|_time)$/.test(k) && typeof v === 'string' ? when(v) : typeof v === 'object' ? JSON.stringify(v) : String(v));
   $('log').replaceChildren(el('table', {},
-    el('thead', {}, el('tr', {}, keys.map((k) => el('th', {}, k.replace(/_/g, ' '))))),
+    el('thead', {}, el('tr', {}, keys.map((k) => el('th', {}, LABEL[k] ?? k.replace(/_/g, ' '))))),
     el('tbody', {}, rows.slice(0, 50).map((r) => el('tr', {}, keys.map((k) => el('td', {}, cell(k, r[k]))))))));
 }
 $('log-form').addEventListener('submit', (e) => { e.preventDefault(); showLog($('log-imei').value); });

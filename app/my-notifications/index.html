@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="en">
-  <head><style>html,body{background:#26593B}</style>
+  <head><script>if(window.top!==window.self){document.documentElement.style.display="none";document.addEventListener("DOMContentLoaded",function(){document.documentElement.remove()})}</script><style>html,body{background:#26593B}</style><script>(function(){
+var B=[{"base":"job","param":"id","rx":"^/app/job/([^/]+)/?$","fixed":["new"]},{"base":"place","param":"id","rx":"^/app/place/([^/]+)/?$","fixed":[]},{"base":"trip","param":"id","rx":"^/app/trip/([^/]+)/?$","fixed":[]},{"base":"truck","param":"id","rx":"^/app/truck/([^/]+)/?$","fixed":["new"]}],H=history,P=H.pushState,R=H.replaceState;
+function shown(href){var u=new URL(href,location.href);for(var i=0;i<B.length;i++){var b=B[i],m=new RegExp(b.rx).exec(u.pathname);if(!m)continue;var id=decodeURIComponent(m[1]);if(b.fixed.indexOf(id)>=0||id==="index.html")return null;var q=new URLSearchParams(u.search);q.delete(b.param);var s=q.toString();return "/app/"+b.base+"/?"+b.param+"="+encodeURIComponent(id)+(s?"&"+s:"")+u.hash}return null}
+function routed(href){var u=new URL(href,location.href);for(var i=0;i<B.length;i++){var b=B[i];if(u.pathname!=="/app/"+b.base+"/"&&u.pathname!=="/app/"+b.base+"/index.html")continue;var q=new URLSearchParams(u.search),id=q.get(b.param);if(!id)return null;q.delete(b.param);var s=q.toString();return "/app/"+b.base+"/"+encodeURIComponent(id)+(s?"?"+s:"")+u.hash}return null}
+function show(){var s=shown(location.href);if(s)R.call(H,H.state,"",s)}
+function toRouter(){var r=routed(location.href);if(r)R.call(H,H.state,"",r);return !!r}
+toRouter();
+H.pushState=function(){P.apply(H,arguments);show()};
+H.replaceState=function(){R.apply(H,arguments);show()};
+addEventListener("popstate",function(){if(toRouter())setTimeout(show,0)});
+function fix(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var s=shown(a.href);if(s)a.setAttribute("href",s)}
+addEventListener("pointerdown",fix,true);addEventListener("contextmenu",fix,true);addEventListener("focusin",fix,true);
+})();</script>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -31,6 +43,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/__common-9766ee2e280ad1e4ba79adc44c66fbb8.js" defer></script><script src="/app/_expo/static/js/web/entry-06ed112e0297f2a73519ac66db0e607b.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/__common-1384636c670b8544efb360369e979d5a.js" defer></script><script src="/app/_expo/static/js/web/entry-fe80a93ac7ba35efbce644d9f6106da0.js" defer></script>
 </body>
 </html>

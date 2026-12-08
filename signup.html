@@ -22,7 +22,7 @@
 <body>
   <header class="top">
     <a class="brand" href="index.html">Fleet Marshal</a>
-    <nav><a href="index.html#pricing">Pricing</a><a href="dashboard.html">Owner sign in</a></nav>
+    <nav><a href="index.html#pricing">Pricing</a><a href="app/">Sign in</a></nav>
   </header>
 
   <main class="narrow">
@@ -33,18 +33,29 @@
     <div class="summary-strip" aria-live="polite">
       <div class="stepper">
         <button type="button" id="fewer" aria-label="One truck fewer">−</button>
-        <output id="count" for="fewer more">2</output>
+        <output id="count" for="fewer more">4</output>
         <button type="button" id="more" aria-label="One truck more">+</button>
       </div>
       <span id="count-word">trucks</span>
       <span class="sep" aria-hidden="true">·</span>
-      <span id="today">$89.96 today</span>
+      <span id="today">$179.92 today</span>
       <span class="sep" aria-hidden="true">·</span>
-      <span id="monthly">then $39.98/mo</span>
+      <span id="monthly">then $79.96/mo</span>
       <span class="sep" aria-hidden="true">·</span>
       <span>cancel any time</span>
     </div>
+    <p class="small" id="breakdown">Today: 4 trackers $99.96 + first month $79.96. Plus sales tax where it applies.</p>
     <p class="small hidden" id="returning"></p>
+
+    <!-- This number is crew or office on someone's team: they belong in the app. -->
+    <section class="card hidden" id="on-a-team" aria-live="polite">
+      <h2>You're on <span id="team-name"></span>'s team</h2>
+      <p>Your jobs are in the app. To start your own business, use a different number.</p>
+      <div class="actions">
+        <a class="button primary" href="get.html">Open the app</a>
+        <button type="button" id="other-number">Use a different number</button>
+      </div>
+    </section>
 
     <!-- Step 1: prove the phone number. This is also how you'll sign in to the app. -->
     <section class="card" id="step-phone">

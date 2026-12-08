@@ -58,7 +58,7 @@ async function route() {
     return setNote($('banner'), e.message);
   }
   if (!me) return noAccess('No company on this number yet', 'Sign up your business to get started. If your boss invited you, use the app instead.', true);
-  if (me.role !== 'owner') return noAccess(`You're on ${me.company.name}'s team`, 'Billing is for the account owner. Everything you need is in the app.', false);
+  if (me.role !== 'owner') return noAccess(`You're on ${me.company.name}'s team`, 'Billing is for the owner. Your jobs are in the app.', false);
   fillSupport(me.settings?.support);
 
   if (returned === 'success' && me.company.status === 'inactive') return finishSetup();
@@ -72,6 +72,7 @@ function noAccess(title, body, signup) {
   $('no-access-title').textContent = title;
   $('no-access-body').textContent = body;
   show($('no-access-signup'), signup);
+  show($('no-access-app'), !signup); // crew and office: their way forward is the app
   only('no-access');
 }
 
