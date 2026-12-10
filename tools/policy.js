@@ -5,7 +5,7 @@
 
 // ---- The words. No page access, so they can be checked by themselves. ----
 
-const RECORDS = ['location', 'speed', 'trips', 'jobsite', 'engine', 'mileage'];
+const RECORDS = ['location', 'speed', 'trips', 'jobsite', 'engine', 'mileage', 'enginedata', 'unplug'];
 const USES = ['dispatch', 'proof', 'payroll', 'mileage', 'theft', 'safety'];
 const VIEWERS = ['owner', 'office', 'leads'];
 const SIGN_LINE = '_'.repeat(36);
@@ -20,7 +20,7 @@ const NOTICE_WORDS = {
     vehicles: 'Vehicles covered', allVehicles: 'all company vehicles',
     ownedOnly: 'Company-owned vehicles only. This notice does not cover a vehicle you own.',
     recorded: 'What is recorded',
-    records: { location: 'location', speed: 'speed', trips: 'trips and stops', jobsite: 'time at job sites', engine: 'engine on and off', mileage: 'mileage' },
+    records: { location: 'location', speed: 'speed', trips: 'trips and stops', jobsite: 'time at job sites', engine: 'engine on and off', mileage: 'mileage', enginedata: 'engine hours and fault codes', unplug: 'whether the tracker was unplugged' },
     when: 'When',
     hoursOnly: 'The company looks at tracking during working hours only. The device may keep recording outside those hours.',
     stolen: 'If a vehicle is missing or stolen, the company may look up where it is at any time.',
@@ -55,7 +55,7 @@ const NOTICE_WORDS = {
     vehicles: 'Vehículos incluidos', allVehicles: 'todos los vehículos de la empresa',
     ownedOnly: 'Solo vehículos que son propiedad de la empresa. Este aviso no cubre su vehículo personal.',
     recorded: 'Qué se registra',
-    records: { location: 'ubicación', speed: 'velocidad', trips: 'viajes y paradas', jobsite: 'tiempo en cada lugar de trabajo', engine: 'encendido y apagado del motor', mileage: 'millas recorridas' },
+    records: { location: 'ubicación', speed: 'velocidad', trips: 'viajes y paradas', jobsite: 'tiempo en cada lugar de trabajo', engine: 'encendido y apagado del motor', mileage: 'millas recorridas', enginedata: 'horas del motor y códigos de falla', unplug: 'si el rastreador fue desconectado' },
     when: 'Cuándo',
     hoursOnly: 'La empresa revisa el rastreo solo durante el horario de trabajo. El dispositivo puede seguir registrando fuera de ese horario.',
     stolen: 'Si un vehículo se pierde o lo roban, la empresa puede buscar dónde está a cualquier hora.',

@@ -88,7 +88,8 @@ function buyoutVerdict(r) {
 
 function breakEvenText(r) {
   if (r.breakEven === null) return { value: 'Never', note: 'At these prices, leaving now never catches up with staying.' };
-  if (r.breakEven <= r.months) return { value: `Month ${r.breakEven}`, note: 'That is before the contract ends.' };
+  if (r.breakEven < r.months) return { value: `Month ${r.breakEven}`, note: 'That is before the contract ends.' };
+  if (r.breakEven === r.months) return { value: `Month ${r.breakEven}`, note: 'That is when the contract ends.' };
   return { value: `Month ${r.breakEven}`, note: `That is ${monthsText(r.breakEven - r.months)} after the contract ends.` };
 }
 

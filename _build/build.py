@@ -41,7 +41,7 @@ SECTIONS = {
     'compare': ('Compare', 'How Fleet Marshal compares'),
     'for': ('By trade', 'Fleet tracking by trade'),
     'guides': ('Guides', 'Guides for small fleets'),
-    'laws': ('GPS tracking laws', 'GPS tracking laws by state'),
+    'laws': ('GPS tracking laws', 'GPS tracking law basics'),
     'tools': ('Free tools', 'Free tools for small fleets'),
 }
 
