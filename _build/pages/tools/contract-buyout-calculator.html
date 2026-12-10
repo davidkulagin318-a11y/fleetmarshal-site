@@ -1,0 +1,124 @@
+<!--
+slug: tools/contract-buyout-calculator
+title: Fleet tracking contract buyout calculator: stay or switch | Fleet Marshal
+description: Type your trucks, price and months left. See what it costs to stay, buy out now, or wait and switch. Free, no sign-up.
+type: tool
+published: 2026-12-10
+script: tools/buyout.js
+-->
+<h1>Fleet tracking contract buyout calculator</h1>
+<p class="lead">Stay, buy your way out now, or wait and switch at the end. Type your numbers and see which costs least.</p>
+<p class="updated">Checked December 10, 2026</p>
+<p class="note info">The new price starts at ours: $19.99 a truck and $24.99 for the tracker. We make Fleet Marshal, so weigh that. Some trackers cost less than ours. Type in any price. Nothing you type leaves this page.</p>
+
+<div class="tool">
+  <section class="card" aria-labelledby="h-now">
+    <h2 id="h-now">What you have now</h2>
+    <div class="fields">
+      <label>Trucks <input id="trucks" type="number" inputmode="numeric" min="1" max="999" step="1" value="5"></label>
+      <label>Now, per truck/month ($) <input id="current" type="number" inputmode="decimal" min="0" step="0.01" value="30"></label>
+      <label>Months left on contract <input id="months" type="number" inputmode="numeric" min="0" max="120" step="1" value="12"></label>
+      <label>Charge for leaving early
+        <select id="fee">
+          <option value="all" selected>All remaining months</option>
+          <option value="percent">A percent of remaining months</option>
+          <option value="flat">Flat fee per truck</option>
+          <option value="none">None / month to month</option>
+        </select>
+      </label>
+      <label id="wrap-percent" class="hidden">Percent you owe (%) <input id="fee-percent" type="number" inputmode="decimal" min="0" max="100" step="1" value="50"></label>
+      <label id="wrap-flat" class="hidden">Fee per truck ($) <input id="fee-flat" type="number" inputmode="decimal" min="0" step="0.01" value="100"></label>
+      <label>Increase at renewal (%) <input id="increase" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"></label>
+    </div>
+    <p class="small" id="fee-hint">You owe every month that is left, whether you stay or go.</p>
+    <p class="small">5 trucks, $30 and 12 months are examples. Use the numbers on your bill and in your contract. The renewal increase is optional.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-new">
+    <h2 id="h-new">What you would switch to</h2>
+    <div class="fields">
+      <label>New, per truck/month ($) <input id="new-monthly" type="number" inputmode="decimal" min="0" step="0.01" value="19.99"></label>
+      <label>Hardware, per truck ($) <input id="new-hardware" type="number" inputmode="decimal" min="0" step="0.01" value="24.99"></label>
+      <label>Look ahead after it ends
+        <select id="after">
+          <option value="12" selected>12 months</option>
+          <option value="24">24 months</option>
+          <option value="36">36 months</option>
+        </select>
+      </label>
+    </div>
+    <p class="small">Hardware is paid once. Look ahead is how many months past the contract's end to compare.</p>
+  </section>
+
+  <section class="result" aria-labelledby="h-result">
+    <h2 id="h-result">Cheapest on price</h2>
+    <div class="big" id="winner"></div>
+    <p id="verdict" role="status"></p>
+
+    <h3 id="t-rest">The 12 months left on your contract</h3>
+    <div class="rows">
+      <div><span>Finish the contract and stay</span><output id="o-finish" aria-live="off"></output></div>
+      <div><span>Leave now: buyout, new trackers and new service for the same months</span><output id="o-leave-same" aria-live="off"></output></div>
+    </div>
+
+    <h3 id="t-all">The next 24 months: the contract plus 12 after</h3>
+    <div class="rows">
+      <div><span>Stay and renew</span><output id="o-stay" aria-live="off"></output></div>
+      <div><span>Leave now</span><output id="o-leave" aria-live="off"></output></div>
+      <div><span>Wait it out, switch at the end</span><output id="o-wait" aria-live="off"></output></div>
+      <div><span>Leaving now catches up with staying in</span><output id="o-even" aria-live="off"></output></div>
+    </div>
+    <p class="small" id="even-note"></p>
+
+    <p><strong>Watch the notice deadline.</strong> Miss it and the contract can renew. Then your months left start over and so does this math.</p>
+    <p class="row"><a class="button" href="/switch.html">Find your last day to give notice</a></p>
+  </section>
+</div>
+
+<h2>How it's worked out</h2>
+<ul id="math"></ul>
+<ul>
+  <li>The charge for leaving early is paid once, today.</li>
+  <li>If you stay, the contract renews at today's price plus any increase you typed.</li>
+  <li>If you wait, you buy the new trackers the month the contract ends.</li>
+  <li>Break-even is the first month your total spend after leaving is no higher than your total spend staying.</li>
+  <li>Not counted: taxes, install, charges for old trackers you don't send back, and what each product can do.</li>
+</ul>
+
+<h2>How to read it</h2>
+<p>If the charge is every remaining month, leaving now can't beat waiting. You pay the old contract in full either way, plus the new service on top. Paying twice only makes sense if the old trackers don't do the job.</p>
+<p>A percent or a flat fee changes that. Leaving now wins when the fee plus the new service costs less than the months you would still pay.</p>
+<p>If the new price isn't lower than what you would pay after renewal, staying is cheaper. The calculator says so.</p>
+<p>Some contracts do charge all of it. Verizon Connect's help center says leaving early means a buyout, usually equal to what is left on the contract (as of December 2026). Yours may read differently. Check the termination clause.</p>
+
+<h2>Worked example</h2>
+<p>5 trucks at $30 with 12 months left, and every remaining month owed. The new service is $19.99 a truck with a $24.99 tracker.</p>
+<ul>
+  <li>Stay and renew: $1,800.00 by month 12, $3,600.00 by month 24.</li>
+  <li>Leave now: $3,124.35 by month 12, $4,323.75 by month 24.</li>
+  <li>Wait it out, then switch: $1,800.00 by month 12, $3,124.35 by month 24.</li>
+</ul>
+<p>Waiting wins by $475.65 over staying. Leaving now costs $1,199.40 more than waiting, and doesn't catch up with staying until month 39.</p>
+
+<h2>Questions</h2>
+<div class="qa">
+  <details>
+    <summary>What is an early termination fee?</summary>
+    <p>A charge for ending a contract before its term is up. It can be a flat amount, a share of the payments left, or every payment left. Some contracts call it a buyout. The termination clause in your contract says which one you have.</p>
+  </details>
+  <details>
+    <summary>What does auto-renewal mean?</summary>
+    <p>The contract starts a new term by itself unless you give written notice before a deadline. The deadline is a set number of days before the end date, and your contract gives the number. Miss it and you can owe a whole new term. <a href="/switch.html">Find your last day to give notice</a>.</p>
+  </details>
+  <details>
+    <summary>Can I negotiate a buyout?</summary>
+    <p>You can ask. The provider does not have to agree. Ask for the payoff amount in writing, then ask what they would take to close the account today. Get any deal in writing before you pay.</p>
+  </details>
+  <details>
+    <summary>What should I ask for in writing?</summary>
+    <p>The payoff amount and the date it is good through. The contract end date and the last day to give notice. Whether the trackers go back, and what they charge if they don't. Once you pay, a confirmation that the account is closed and billing has stopped.</p>
+  </details>
+</div>
+
+<p class="sources"><span>Sources, as of December 2026:</span> <a href="https://reveal-help.verizonconnect.com/hc/en-us/articles/17190169888787">Verizon Connect help center, on contract renewal and leaving early</a></p>
+<p class="disclaimer">This is general information, not legal advice. Your contract's wording decides what you owe. Read the termination clause or ask a lawyer.</p>

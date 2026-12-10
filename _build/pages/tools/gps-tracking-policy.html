@@ -1,0 +1,214 @@
+<!--
+slug: tools/gps-tracking-policy
+title: Employee GPS tracking notice: free template, English and Spanish | Fleet Marshal
+description: Answer a few questions and print a one-page GPS tracking notice for your crew to sign. English and Spanish. Free, no sign-up.
+type: tool
+published: 2026-12-10
+script: tools/policy.js
+-->
+<h1 class="no-print">Free GPS tracking notice for employees</h1>
+<p class="lead no-print">Answer a few questions. Print a one-page GPS tracking policy notice for your crew to sign, in English and Spanish. It works with any tracker.</p>
+<p class="updated no-print">Checked December 10, 2026</p>
+
+<div class="answer-box no-print"><strong>Short answer:</strong> Tell your crew in writing before you plug the tracker in. Have each person sign that they got it. Keep the signed copy.</div>
+
+<p class="note info no-print">Nothing you type leaves this page. No sign-up. The wording is the same in every state, so check your state's rules too.</p>
+
+<div class="tool" id="policy">
+  <section class="card no-print" aria-labelledby="h-company">
+    <h2 id="h-company">Your company</h2>
+    <div class="fields">
+      <label>Company name <input id="company" maxlength="80" autocomplete="organization"></label>
+      <label>State
+        <select id="state">
+          <option value="" selected>Leave it off</option>
+          <option>Alabama</option>
+          <option>Alaska</option>
+          <option>Arizona</option>
+          <option>Arkansas</option>
+          <option>California</option>
+          <option>Colorado</option>
+          <option>Connecticut</option>
+          <option>Delaware</option>
+          <option>District of Columbia</option>
+          <option>Florida</option>
+          <option>Georgia</option>
+          <option>Hawaii</option>
+          <option>Idaho</option>
+          <option>Illinois</option>
+          <option>Indiana</option>
+          <option>Iowa</option>
+          <option>Kansas</option>
+          <option>Kentucky</option>
+          <option>Louisiana</option>
+          <option>Maine</option>
+          <option>Maryland</option>
+          <option>Massachusetts</option>
+          <option>Michigan</option>
+          <option>Minnesota</option>
+          <option>Mississippi</option>
+          <option>Missouri</option>
+          <option>Montana</option>
+          <option>Nebraska</option>
+          <option>Nevada</option>
+          <option>New Hampshire</option>
+          <option>New Jersey</option>
+          <option>New Mexico</option>
+          <option>New York</option>
+          <option>North Carolina</option>
+          <option>North Dakota</option>
+          <option>Ohio</option>
+          <option>Oklahoma</option>
+          <option>Oregon</option>
+          <option>Pennsylvania</option>
+          <option>Rhode Island</option>
+          <option>South Carolina</option>
+          <option>South Dakota</option>
+          <option>Tennessee</option>
+          <option>Texas</option>
+          <option>Utah</option>
+          <option>Vermont</option>
+          <option>Virginia</option>
+          <option>Washington</option>
+          <option>West Virginia</option>
+          <option>Wisconsin</option>
+          <option>Wyoming</option>
+        </select>
+      </label>
+      <label>Date it takes effect <input id="effective" type="date"></label>
+      <label>Who to ask about it <input id="contact" maxlength="80" autocomplete="off" placeholder="Name and phone"></label>
+    </div>
+    <p class="small">The state is printed on the notice. It does not change the wording.</p>
+  </section>
+
+  <section class="card no-print" aria-labelledby="h-track">
+    <h2 id="h-track">What you track</h2>
+    <label>Which company vehicles <input id="vehicles" maxlength="120" autocomplete="off" placeholder="All company vehicles"></label>
+    <p class="note info">Company-owned vehicles only. Tracking a vehicle an employee owns is a different matter. This notice does not cover it.</p>
+
+    <p class="label" id="l-rec">What is recorded</p>
+    <div class="checks" role="group" aria-labelledby="l-rec">
+      <label><input type="checkbox" name="rec" value="location" checked> Location</label>
+      <label><input type="checkbox" name="rec" value="speed" checked> Speed</label>
+      <label><input type="checkbox" name="rec" value="trips" checked> Trips and stops</label>
+      <label><input type="checkbox" name="rec" value="jobsite" checked> Time at job sites</label>
+      <label><input type="checkbox" name="rec" value="engine" checked> Engine on and off</label>
+      <label><input type="checkbox" name="rec" value="mileage" checked> Mileage</label>
+    </div>
+    <p class="small">Untick anything your tracker does not record.</p>
+
+    <p class="label" id="l-when">When you look</p>
+    <div class="checks" role="radiogroup" aria-labelledby="l-when">
+      <label><input type="radio" name="when" value="hours" checked> Working hours only</label>
+      <label><input type="radio" name="when" value="after"> Also after hours, for trucks that go home</label>
+    </div>
+    <label id="wrap-why" class="hidden">Why after hours <input id="why" maxlength="120" autocomplete="off" placeholder="Theft recovery and emergency calls"></label>
+  </section>
+
+  <section class="card no-print" aria-labelledby="h-who">
+    <h2 id="h-who">Who sees it and what it is for</h2>
+    <p class="label" id="l-who">Who can see it</p>
+    <div class="checks" role="group" aria-labelledby="l-who">
+      <label><input type="checkbox" name="who" value="owner" checked> The owner</label>
+      <label><input type="checkbox" name="who" value="office"> Office staff and dispatchers</label>
+      <label><input type="checkbox" name="who" value="leads"> Supervisors and crew leads</label>
+    </div>
+    <div class="fields">
+      <label>Anyone else <input id="who-other" maxlength="80" autocomplete="off" placeholder="Optional"></label>
+      <label>How long records are kept <input id="keep" maxlength="60" autocomplete="off" placeholder="12 months"></label>
+    </div>
+
+    <p class="label" id="l-use">What it is used for</p>
+    <div class="checks" role="group" aria-labelledby="l-use">
+      <label><input type="checkbox" name="use" value="dispatch" checked> Dispatch</label>
+      <label><input type="checkbox" name="use" value="proof" checked> Proof of service</label>
+      <label><input type="checkbox" name="use" value="payroll"> Payroll hours</label>
+      <label><input type="checkbox" name="use" value="mileage" checked> Mileage and maintenance</label>
+      <label><input type="checkbox" name="use" value="theft" checked> Theft recovery</label>
+      <label><input type="checkbox" name="use" value="safety"> Safety</label>
+    </div>
+
+    <p class="label" id="l-disc">May the records be used in discipline?</p>
+    <div class="checks" role="radiogroup" aria-labelledby="l-disc">
+      <label><input type="radio" name="discipline" value="yes"> Yes. The notice says so plainly.</label>
+      <label><input type="radio" name="discipline" value="no"> No</label>
+    </div>
+
+    <p class="label" id="l-rule">One more line</p>
+    <div class="checks" role="group" aria-labelledby="l-rule">
+      <label><input type="checkbox" id="tamper" checked> Do not unplug the tracker</label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-notice">
+    <h2 id="h-notice" class="no-print">Your notice</h2>
+    <div class="chips no-print" id="lang" role="group" aria-label="Language">
+      <button type="button" data-show="en" aria-pressed="false">English</button>
+      <button type="button" data-show="es" aria-pressed="false">Español</button>
+      <button type="button" data-show="both" aria-pressed="true">Both</button>
+    </div>
+    <p class="note info no-print hidden" id="gaps" role="status"></p>
+    <div class="actions no-print">
+      <button type="button" class="primary" id="print">Print</button>
+      <button type="button" id="copy-en" data-part="en">Copy English</button>
+      <button type="button" id="copy-es" data-part="es">Copy Spanish</button>
+    </div>
+    <p class="small no-print">One page per language. Edit the words in the box before you print or copy. What you typed in the form prints as typed, in both languages.</p>
+    <div class="row no-print hidden" id="edited">
+      <p class="dim">You changed the words by hand. The form won't overwrite that copy.</p>
+      <button type="button" id="rebuild">Rebuild from the form</button>
+    </div>
+
+    <p class="label no-print" id="l-en" data-part="en">English</p>
+    <textarea id="notice-en" lang="en" spellcheck="true" aria-labelledby="l-en" data-part="en" data-screen></textarea>
+
+    <p class="label no-print" id="l-es" data-part="es">Español</p>
+    <p class="note info no-print" data-part="es">Have someone on your crew check the Spanish. <span lang="es">Revise la traducción con alguien de su equipo.</span></p>
+    <textarea id="notice-es" lang="es" spellcheck="true" aria-labelledby="l-es" data-part="es" data-screen></textarea>
+
+    <div id="print-sheet" class="hidden"></div>
+  </section>
+</div>
+
+<h2 class="no-print">Why put it in writing</h2>
+<p class="no-print">Some states require notice or consent before you track a vehicle an employee drives. The rules are not the same from state to state. Start with our <a href="/laws/">state-by-state notes</a>.</p>
+<p class="no-print">Where nothing requires it, written notice is still the safe way. Everyone hears the same thing. You have a signed page if it comes up later.</p>
+<p class="no-print">What to say out loud is in <a href="/guides/telling-your-crew-about-gps-tracking/">telling your crew about GPS tracking</a>.</p>
+
+<h2 class="no-print">How to use it</h2>
+<ol class="no-print">
+  <li>Fill it in to match what your tracker really does. Don't tick "working hours only" if you plan to look at night.</li>
+  <li>Print one for each person. Go over it before the trackers go in.</li>
+  <li>Each person prints their name, signs and dates it. Give them a copy. Keep the signed one.</li>
+  <li>New hires sign on day one. If you change what you track, hand out a new notice.</li>
+</ol>
+
+<h2 class="no-print">What it does not cover</h2>
+<ul class="no-print">
+  <li><strong>Personal vehicles.</strong> A truck your employee owns is a different matter. This notice is for vehicles the company owns.</li>
+  <li><strong>Phones and cameras.</strong> It covers a GPS tracker in a vehicle. Nothing else.</li>
+  <li><strong>Your state's own wording.</strong> If your state has a notice or consent rule, follow that too.</li>
+</ul>
+<p class="no-print">Using Fleet Marshal? It has no camera and no microphone, and the crew app shows your crew exactly what you see.</p>
+
+<h2 class="no-print">Questions</h2>
+<div class="qa no-print">
+  <details>
+    <summary>Do I have to tell employees their truck is tracked?</summary>
+    <p>Several states have laws that require notice of tracking or electronic monitoring at work. The rules differ by state. Telling your crew in writing is the safe practice everywhere. Check your state in our <a href="/laws/">state-by-state notes</a>.</p>
+  </details>
+  <details>
+    <summary>Can I track a company truck after hours?</summary>
+    <p>It depends on your state and on the truck. A truck that goes home with an employee is the touchy case, because after hours it shows where a person is on their own time. If you look after hours, say so in the notice and say why. If you don't need it, don't look.</p>
+  </details>
+  <details>
+    <summary>What about an employee's personal vehicle?</summary>
+    <p>This notice does not cover it. A vehicle your employee owns is theirs, and the rules are not the same as for a company truck. Don't put a tracker in one without the owner's written consent. Check your state before you do.</p>
+  </details>
+  <details>
+    <summary>Do employees have to sign the notice?</summary>
+    <p>The signature shows the person received the notice. That is the record you want on file. Whether your state asks for a signature, or for consent, is a state question, so check. If someone will not sign, write down the date you handed it over and keep that with your records.</p>
+  </details>
+</div>
+
+<p class="disclaimer no-print">This is general information, not legal advice. Laws change; check the statute or ask a lawyer.</p>

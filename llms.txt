@@ -1,0 +1,35 @@
+# Fleet Marshal
+
+> Fleet Marshal is GPS tracking and job dispatch for trades businesses with a few trucks. The boss sees the trucks on a live map and sends jobs to the crew's phones. $19.99 per truck per month, no contract.
+
+Key facts:
+
+- Status: new. The iPhone and Android apps are not yet in the App Store or Google Play. There are no customer reviews yet.
+- Who it's for: trades businesses with a few trucks, such as lawn care, landscaping, tree service, pest control, plumbing and HVAC.
+- Price: $19.99 per truck per month, cellular connection included. The tracker is $24.99 once, and it is yours.
+- Terms: no contract. Price locked while you stay. 30-day money back (send the trackers back); there is no free trial. Pause a truck free in the off-season. A tracker that dies while you are subscribed is replaced free. Cancel with one button on the dashboard, no phone call. Records can be downloaded any time and are kept 12 months after you leave.
+- Hardware: a plug-in tracker in each truck's OBD-II port. Fits cars, pickups and vans from 1996 on. Big diesels with a round 9-pin port need an adapter.
+- For the boss, on phone and desktop web: live map, send a job to the crew (customer, address, time), day sheet (trucks out, jobs visited, miles and time at each job), proof of service (date and time on site per job), truck hours (first movement to last stop), mileage log, service reminders, theft alerts, fuel receipts, geofences.
+- For the crew: a free app in English and Spanish. Sign in with a phone number, see today's jobs, tap to route in Google Maps, add notes.
+- Privacy: "Off the clock is off the map." After hours the truck is off the office's map. The crew sees exactly what the boss sees. No cameras, no microphone. Data is not sold.
+- Does not do: dash cams, ELD or hours-of-service compliance, driver scoring, fuel-card integration, QuickBooks or Jobber integrations, engine diagnostics or fault codes. Asset and trailer trackers are planned, not available yet.
+- How it differs: jobs on the crew's phone, free off-season pause, after-hours privacy, a Spanish crew app, you own the tracker, one-button cancel, no contract.
+- Not the cheapest: other trackers publish lower monthly prices. The compare pages list them with dates and sources.
+- Made by Ghost Systems LLC.
+
+## Pages
+
+- [Home](https://fleetmarshalapp.com/): what it does, price and terms
+- [Get started](https://fleetmarshalapp.com/signup.html): sign up
+- [Compare](https://fleetmarshalapp.com/compare/): next to other fleet trackers
+- [By trade](https://fleetmarshalapp.com/for/): a page for each trade
+- [Guides](https://fleetmarshalapp.com/guides/): cost, contracts, proof of service, telling your crew
+- [GPS tracking laws](https://fleetmarshalapp.com/laws/): the basics for company vehicles
+- [Free tools](https://fleetmarshalapp.com/tools/): contract buyout calculator, idle cost calculator, employee GPS tracking notice (English and Spanish)
+- [Get out of your tracking contract](https://fleetmarshalapp.com/switch.html): finds your notice deadline and writes the cancellation letter
+
+## Optional
+
+- [Terms](https://fleetmarshalapp.com/terms.html)
+- [Privacy](https://fleetmarshalapp.com/privacy.html)
+- Support: support@fleetmarshalapp.com, or text (515) 601-8485
