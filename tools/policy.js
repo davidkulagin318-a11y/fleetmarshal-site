@@ -39,6 +39,7 @@ const NOTICE_WORDS = {
     questions: 'Questions', ask: (contact) => `Ask ${contact}.`,
     ackTitle: 'ACKNOWLEDGMENT',
     ack: 'Signing below means I received a copy of this notice.',
+    ackConsent: 'Signing below means I received a copy of this notice and I agree to the tracking it describes on the company vehicles I drive.',
     name: 'Employee name (print)', signature: 'Signature', signed: 'Date',
     blank: {
       company: '[Company name]', effective: '[Date]', recorded: '[What is recorded]', why: '[Say why]',
@@ -78,6 +79,7 @@ const NOTICE_WORDS = {
     questions: 'Preguntas', ask: (contact) => `Hable con ${contact}.`,
     ackTitle: 'ACUSE DE RECIBO',
     ack: 'Con mi firma confirmo que recibí una copia de este aviso.',
+    ackConsent: 'Con mi firma confirmo que recibí una copia de este aviso y que acepto el rastreo que describe en los vehículos de la empresa que manejo.',
     name: 'Nombre completo (en letra de molde)', signature: 'Firma', signed: 'Fecha',
     blank: {
       company: '[Nombre de la empresa]', effective: '[Fecha]', recorded: '[Qué se registra]', why: '[Explique el motivo]',
@@ -107,6 +109,7 @@ function readPolicy(raw = {}) {
     uses: picked(USES, raw.uses),
     discipline: raw.discipline === 'yes' || raw.discipline === 'no' ? raw.discipline : '',
     tamper: Boolean(raw.tamper),
+    consent: Boolean(raw.consent),
   };
 }
 
@@ -172,7 +175,7 @@ function policyNotice(p, lang) {
     ...sections.flatMap((text, i) => [`${i + 1}. ${text}`, '']),
     w.ackTitle,
     '',
-    w.ack,
+    p.consent ? w.ackConsent : w.ack,
     '',
     `${w.name}: ${SIGN_LINE}`,
     '',
@@ -219,7 +222,7 @@ function startPolicyPage() {
       company: $('company').value, state: $('state').value, effective: $('effective').value, contact: $('contact').value,
       vehicles: $('vehicles').value, records: ticked('rec'), when: ticked('when')[0], why: $('why').value,
       viewers: ticked('who'), otherViewers: $('who-other').value, keep: $('keep').value,
-      uses: ticked('use'), discipline: ticked('discipline')[0], tamper: $('tamper').checked,
+      uses: ticked('use'), discipline: ticked('discipline')[0], tamper: $('tamper').checked, consent: $('consent').checked,
     });
     $('wrap-why').classList.toggle('hidden', p.when !== 'after');
 

@@ -34,7 +34,9 @@ function readBuyout(raw) {
 function buyoutCosts(c) {
   const renewPrice = c.current * (1 + c.increase / 100);
   const finish = c.trucks * c.current * c.months; // what is still owed on the contract
-  const fee = c.feeKind === 'all' ? finish
+  // No months left means the contract is over, so there is nothing to buy out.
+  const fee = c.months === 0 ? 0
+    : c.feeKind === 'all' ? finish
     : c.feeKind === 'percent' ? finish * c.feePercent / 100
     : c.feeKind === 'flat' ? c.trucks * c.feeFlat
     : 0;

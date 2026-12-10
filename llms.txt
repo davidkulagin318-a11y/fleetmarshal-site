@@ -11,9 +11,9 @@ Key facts:
 - Hardware: a plug-in tracker in each truck's OBD-II port. Fits cars, pickups and vans from 1996 on. Big diesels with a round 9-pin port need an adapter.
 - For the boss, on phone and desktop web: live map, send a job to the crew (customer, address, time), day sheet (trucks out, jobs visited, miles and time at each job), proof of service (date and time on site per job), truck hours (first movement to last stop), mileage log, service reminders, theft alerts, fuel receipts, geofences.
 - For the crew: a free app in English and Spanish. Sign in with a phone number, see today's jobs, tap to route in Google Maps, add notes.
-- Privacy: "Off the clock is off the map." After hours the truck is off the office's map. The crew sees exactly what the boss sees. No cameras, no microphone. Data is not sold.
+- Privacy: "Off the clock is off the map." The owner can switch on off-hours privacy for a truck that goes home. With it on, the truck is off the office's map outside working hours, and a look-up needs a reason and is logged where the crew can see it. The crew sees exactly what the boss sees. No cameras, no microphone. Data is not sold.
 - Does not do: dash cams, ELD or hours-of-service compliance, driver scoring, fuel-card integration, QuickBooks or Jobber integrations, engine diagnostics or fault codes. Asset and trailer trackers are planned, not available yet.
-- How it differs: jobs on the crew's phone, free off-season pause, after-hours privacy, a Spanish crew app, you own the tracker, one-button cancel, no contract.
+- How it differs: jobs on the crew's phone, free off-season pause, after-hours privacy, a Spanish crew app, you own the tracker, cancel from your dashboard, no contract.
 - Not the cheapest: other trackers publish lower monthly prices. The compare pages list them with dates and sources.
 - Made by Ghost Systems LLC.
 
@@ -23,8 +23,8 @@ Key facts:
 - [Get started](https://fleetmarshalapp.com/signup.html): sign up
 - [Compare](https://fleetmarshalapp.com/compare/): next to other fleet trackers
 - [By trade](https://fleetmarshalapp.com/for/): a page for each trade
-- [Guides](https://fleetmarshalapp.com/guides/): cost, contracts, proof of service, telling your crew
-- [GPS tracking laws](https://fleetmarshalapp.com/laws/): the basics for company vehicles
+- [Guides](https://fleetmarshalapp.com/guides/): cost, contracts, proof of service, telling your crew, and how to cancel Verizon Connect, Samsara, Azuga, Motive and Teletrac Navman
+- [GPS tracking laws](https://fleetmarshalapp.com/laws/): the basics for company vehicles, with pages for Florida, Iowa, Texas, New Jersey and New York
 - [Free tools](https://fleetmarshalapp.com/tools/): contract buyout calculator, idle cost calculator, employee GPS tracking notice (English and Spanish)
 - [Get out of your tracking contract](https://fleetmarshalapp.com/switch.html): finds your notice deadline and writes the cancellation letter
 
