@@ -1,0 +1,63 @@
+/* Guide, comparison, trade, law and tool pages. Same neutral look as the rest
+   of the site: one green, plain type, no decoration. Built by _build/build.py. */
+main.guide { max-width: 760px; gap: 18px; padding-top: 18px; }
+main.guide .crumbs { font-size: 14px; color: var(--muted); }
+main.guide .crumbs a { color: var(--dim); }
+main.guide h1 { font-size: 34px; margin-top: 2px; }
+main.guide h2 { font-size: 23px; line-height: 1.2; margin-top: 18px; letter-spacing: -0.01em; }
+main.guide h3 { font-size: 18px; margin: 8px 0 0; }
+main.guide p, main.guide li { max-width: 68ch; }
+main.guide .lead { font-size: 19px; color: var(--dim); }
+main.guide ul, main.guide ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+main.guide .updated { font-size: 14px; color: var(--muted); }
+
+/* The short answer at the top of a page. */
+.answer-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 8px; }
+.answer-box strong { color: var(--text); }
+
+/* Tables scroll sideways on a phone instead of squeezing. */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+main.guide table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 520px; }
+main.guide th, main.guide td { padding: 12px 14px; text-align: left; border-top: 1px solid var(--border); vertical-align: top; font-size: 15px; }
+main.guide thead th { border-top: 0; background: var(--surface2); font-size: 14px; }
+main.guide tbody th { font-weight: 600; color: var(--dim); }
+main.guide td.fm, main.guide th.fm { background: rgb(38 89 59 / 0.08); color: var(--text); font-weight: 700; }
+main.guide .yes { color: var(--accent-ink); font-weight: 800; }
+
+.sources { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.sources a { color: var(--dim); }
+.disclaimer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+main.guide details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 16px; }
+main.guide details > summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+main.guide details > p { padding-bottom: 14px; color: var(--dim); }
+.qa { display: grid; gap: 8px; }
+
+ul.hub { list-style: none; padding: 0 !important; gap: 0 !important; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+ul.hub li { border-top: 1px solid var(--border); max-width: none; }
+ul.hub li:first-child { border-top: 0; }
+ul.hub a { display: flex; min-height: 52px; align-items: center; padding: 8px 16px; font-weight: 600; text-decoration: none; }
+ul.hub a:hover { text-decoration: underline; }
+
+.cta-band { background: #26593b; color: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; margin-top: 20px; }
+.cta-band h2 { color: #fff; margin: 0 !important; font-size: 24px !important; }
+.cta-band p { color: rgb(255 255 255 / 0.86); }
+.cta-band .button { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }
+.cta-band .button.primary { background: #fff; color: #26593b; border-color: #fff; }
+
+/* Tools: a form card and a result card. */
+.tool { display: grid; gap: 16px; }
+.tool .fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.tool .result { background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; }
+.tool .big { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.tool .rows { display: grid; gap: 0; }
+.tool .rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--border); }
+.tool .rows > div:first-child { border-top: 0; }
+.tool output { font-weight: 700; }
+.tool textarea { min-height: 360px; }
+.checks { display: grid; gap: 8px; }
+.checks label { display: flex; gap: 10px; align-items: flex-start; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 400; color: var(--text); }
+.checks input { width: 22px; min-height: 22px; height: 22px; flex: none; margin-top: 2px; }
+
+@media print { header.top, footer.site, .cta-band, .crumbs, .no-print { display: none !important; } main.guide { max-width: none; } }
+@media (max-width: 520px) { main.guide h1 { font-size: 28px; } }

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Idle cost calculator for work trucks | Fleet Marshal</title>
+  <meta name="description" content="What idling costs your pickups and vans in a year: gallons, dollars and engine hours. Free, no sign-up, nothing leaves the page.">
+  <meta name="theme-color" content="#26593b">
+  <link rel="canonical" href="https://fleetmarshalapp.com/tools/idle-cost-calculator/">
+  <meta property="og:title" content="Idle cost calculator for work trucks">
+  <meta property="og:description" content="What idling costs your pickups and vans in a year: gallons, dollars and engine hours. Free, no sign-up, nothing leaves the page.">
+  <meta property="og:image" content="https://fleetmarshalapp.com/og.png">
+  <meta property="og:url" content="https://fleetmarshalapp.com/tools/idle-cost-calculator/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script src="/site.js"></script>
+  <script src="/tools/idle.js" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Fleet Marshal",
+     "item": "https://fleetmarshalapp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Free tools",
+     "item": "https://fleetmarshalapp.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Idle cost calculator for work trucks",
+     "item": "https://fleetmarshalapp.com/tools/idle-cost-calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Idle cost calculator for work trucks",
+   "description": "What idling costs your pickups and vans in a year: gallons, dollars and engine hours. Free, no sign-up, nothing leaves the page.",
+   "url": "https://fleetmarshalapp.com/tools/idle-cost-calculator/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Fleet Marshal",
+    "url": "https://fleetmarshalapp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fleetmarshalapp.com/icon.png"
+    },
+    "parentOrganization": {
+     "@type": "Organization",
+     "name": "Ghost Systems LLC"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://fleetmarshalapp.com/tools/idle-cost-calculator/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What counts as idling?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The engine is running and the truck isn't moving. Warm-ups, waiting at a job, lunch with the A/C on, paperwork in the cab. If the engine is running a PTO or other equipment, that's work. Leave those minutes out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I find my truck's gallons per hour at idle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use the trip computer's fuel-used reading over a timed wait, a scan tool that shows live fuel rate, or ask the dealer for your engine's figure. We don't fill one in for you because we haven't checked one against a public source."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do idle hours count as engine hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. An hour meter counts every hour the engine runs, moving or parked. The odometer doesn't move while the truck is parked, so a truck that idles a lot has more engine time than its miles show. Check your owner's manual for how idle time counts toward oil changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will GPS tracking cut my idling?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by itself. A tracker shows stops and how long each one lasted. What you do with that is up to you and your crew. Fleet Marshal shows time on site per job and has no idle report."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Fleet Marshal</a>
+    <nav>
+      <a class="wide-only" href="/guides/">Guides</a>
+      <a class="wide-only" href="/#pricing">Pricing</a>
+      <a href="/app/">Sign in</a>
+      <a class="pill" href="/signup.html">Get started</a>
+    </nav>
+  </header>
+
+  <main class="guide">
+    <p class="crumbs"><a href="/">Fleet Marshal</a> <span aria-hidden="true">›</span> <a href="/tools/">Free tools</a></p>
+    <h1>Idle cost calculator for work trucks</h1>
+    <p class="lead">Idle minutes a day, times your trucks, times a year. See the gallons, the dollars and the engine hours.</p>
+    <p class="updated">Checked December 10, 2026</p>
+
+    <div class="tool">
+      <section class="card" aria-labelledby="h-trucks">
+        <h2 id="h-trucks">Your trucks</h2>
+        <div class="fields">
+          <label>Trucks <input id="trucks" type="number" inputmode="numeric" min="1" max="999" step="1" value="5"></label>
+          <label>Idle minutes per truck/day <input id="minutes" type="number" inputmode="numeric" min="0" max="1440" step="1" value="60"></label>
+          <label>Working days per year <input id="days" type="number" inputmode="numeric" min="0" max="366" step="1" value="250"></label>
+          <label>Fuel
+            <select id="fuel">
+              <option value="gas" selected>Gas</option>
+              <option value="diesel">Diesel</option>
+            </select>
+          </label>
+          <label>Gallons per idle hour <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Your truck's number"></label>
+          <label>Fuel price per gallon ($) <input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="3.50"></label>
+        </div>
+        <p class="small">The fuel price is an example ($3.50 gas, $4.00 diesel), not today's average. Type what you pay.</p>
+        <p class="small">We don't fill in gallons per idle hour. It changes with the engine and what's running, and we won't print a number we haven't checked. How to find yours is below.</p>
+      </section>
+
+      <section class="result" aria-labelledby="big-label">
+        <h2 id="big-label">Idle engine hours a year, whole fleet</h2>
+        <div class="big" id="big"></div>
+        <p id="summary" role="status"></p>
+        <div class="rows">
+          <div><span>Idle engine hours per year, fleet</span><output id="o-hours-fleet" aria-live="off"></output></div>
+          <div><span>Idle engine hours per year, per truck</span><output id="o-hours-truck" aria-live="off"></output></div>
+          <div class="needs-rate hidden"><span>Idle fuel per year, fleet</span><output id="o-gal-fleet" aria-live="off"></output></div>
+          <div class="needs-rate hidden"><span>Idle fuel per year, per truck</span><output id="o-gal-truck" aria-live="off"></output></div>
+          <div class="needs-rate hidden"><span>Idle fuel cost per year, fleet</span><output id="o-usd-fleet" aria-live="off"></output></div>
+          <div class="needs-rate hidden"><span>Idle fuel cost per year, per truck</span><output id="o-usd-truck" aria-live="off"></output></div>
+          <div><span>Each 0.1 gallon per idle hour costs the fleet</span><output id="o-tenth" aria-live="off"></output></div>
+        </div>
+      </section>
+    </div>
+
+    <h2>How it's worked out</h2>
+    <ul id="math"></ul>
+    <ul>
+      <li>Idle hours per truck = idle minutes a day ÷ 60 × working days.</li>
+      <li>Gallons = idle hours × gallons burned per idle hour.</li>
+      <li>Dollars = gallons × your fuel price.</li>
+      <li>Every number comes from what you type. Nothing is assumed for you.</li>
+      <li>Fuel only. Oil changes and engine wear are real costs, but we can't put an honest number on them.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>5 trucks idle 60 minutes a day, 250 days a year. That is 250 engine hours a truck and 1,250 for the fleet.</p>
+    <p>With fuel at $3.50, every 0.1 gallon an hour those engines burn at idle is 125 gallons and $437.50 a year. Put in your truck's real burn rate and the tool does the rest.</p>
+
+    <h2>How to find your truck's gallons per idle hour</h2>
+    <ul>
+      <li><strong>The trip computer.</strong> If it shows fuel used, reset it when you park with the engine running. Read it when you pull away. Gallons divided by hours is your number.</li>
+      <li><strong>A scan tool.</strong> A plug-in OBD-II reader with live data can show fuel rate while the truck idles. Not every engine reports it.</li>
+      <li><strong>The dealer.</strong> Ask the service desk for the idle fuel rate for your engine.</li>
+    </ul>
+    <p>Measure it the way the truck really sits. The number goes up with the A/C on, a high-idle setting or a PTO running.</p>
+
+    <h2>What a tracker can and can't do about it</h2>
+    <p>A tracker doesn't cut idling. People do. A tracker shows you where the day went, so you know which stops to ask about.</p>
+    <p>Fleet Marshal has no idle report. It shows each truck's stops and the time on site at each job. A long stop is where to ask whether the engine was running.</p>
+    <p>We won't promise a percent saved. We don't have a public number we can stand behind.</p>
+
+    <h2>Questions</h2>
+    <div class="qa">
+      <details>
+        <summary>What counts as idling?</summary>
+        <p>The engine is running and the truck isn't moving. Warm-ups, waiting at a job, lunch with the A/C on, paperwork in the cab. If the engine is running a PTO or other equipment, that's work. Leave those minutes out.</p>
+      </details>
+      <details>
+        <summary>How do I find my truck's gallons per hour at idle?</summary>
+        <p>Use the trip computer's fuel-used reading over a timed wait, a scan tool that shows live fuel rate, or ask the dealer for your engine's figure. We don't fill one in for you because we haven't checked one against a public source.</p>
+      </details>
+      <details>
+        <summary>Do idle hours count as engine hours?</summary>
+        <p>Yes. An hour meter counts every hour the engine runs, moving or parked. The odometer doesn't move while the truck is parked, so a truck that idles a lot has more engine time than its miles show. Check your owner's manual for how idle time counts toward oil changes.</p>
+      </details>
+      <details>
+        <summary>Will GPS tracking cut my idling?</summary>
+        <p>Not by itself. A tracker shows stops and how long each one lasted. What you do with that is up to you and your crew. Fleet Marshal shows time on site per job and has no idle report.</p>
+      </details>
+    </div>
+
+    <section class="cta-band">
+      <h2>$19.99 a truck a month. No contract.</h2>
+      <p>The tracker is $24.99 and it's yours. 30-day money back.</p>
+      <p class="row"><a class="button primary" href="/signup.html">Get started</a> <a class="button" href="/#how">See how it works</a></p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <img src="/logo.png" alt="Fleet Marshal" width="600" height="98">
+      <p>Fleet Marshal is made by Ghost Systems LLC.</p>
+      <nav aria-label="More">
+        <a href="/compare/">Compare</a>
+        <a href="/for/">By trade</a>
+        <a href="/guides/">Guides</a>
+        <a href="/laws/">Tracking laws</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/switch.html">Contract date checker</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:support@fleetmarshalapp.com">support@fleetmarshalapp.com</a>
+        <a href="sms:+15156018485">Text (515) 601-8485</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

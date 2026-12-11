@@ -6,5 +6,6 @@ Disallow: /job.html
 Disallow: /track.html
 Disallow: /proof.html
 Disallow: /calendar.html
+Disallow: /_build/
 
 Sitemap: https://fleetmarshalapp.com/sitemap.xml
