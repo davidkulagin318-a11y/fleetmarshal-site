@@ -23,6 +23,7 @@ Key facts:
 - [Get started](https://fleetmarshalapp.com/signup.html): sign up
 - [Compare](https://fleetmarshalapp.com/compare/): next to other fleet trackers
 - [By trade](https://fleetmarshalapp.com/for/): a page for each trade
+- [Fleet tracking for small electrical shops](https://fleetmarshalapp.com/for/electrical/): for electrical contractors with a few vans: closest van to a no-power call, time on site per job, take-home van privacy
 - [Guides](https://fleetmarshalapp.com/guides/): cost, contracts, proof of service, telling your crew, and how to cancel Verizon Connect, Samsara, Azuga, Motive and Teletrac Navman
 - [GPS tracking laws](https://fleetmarshalapp.com/laws/): the basics for company vehicles, with pages for Florida, Iowa, Texas, New Jersey and New York
 - [Free tools](https://fleetmarshalapp.com/tools/): contract buyout calculator, idle cost calculator, employee GPS tracking notice (English and Spanish)

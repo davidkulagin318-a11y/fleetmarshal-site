@@ -22,7 +22,7 @@ See _build/pages/ for everything already written (trade pages, guides, tools, co
 - [ ] guides/cancel-gps-trackit-contract (GPS Trackit merged into Zonar in Dec 2024; check current terms)
 - [ ] guides/cancel-teletrac-navman-contract
 - [ ] laws/ hub + first 10 states: FL, NJ, TX, CA, IA, NY, CT, GA, NC, IL (statute text from each legislature's site)
-- [ ] for/electrical, for/roofing, for/pressure-washing, for/mobile-mechanic, for/remodeling
+- [ ] for/electrical (DONE 2026-12-23), for/roofing, for/pressure-washing, for/mobile-mechanic, for/remodeling
 - [ ] compare/ pages for vendors not yet covered (Azuga, Motive, GPS Trackit, ClearPathGPS, Spytec/Hapn, Momentum IoT)
 - [ ] tools/truck-maintenance-schedule (intervals from manufacturer schedules; David reviews as a mechanic)
 - [ ] /es/ Spanish versions of the four most-visited pages (needs a native read)
